@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="pofol-verify" content="pofol-verify-ccee246565495250">
-<title>채영화 — AI 업무자동화 기획자</title>
+<title>채영화 — 신사업·서비스 기획 13년차</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
@@ -193,6 +193,8 @@ nav {
   background: var(--border);
   border: 1.5px solid var(--border);
 }
+
+.hero-right .stat-card { padding:1.25rem 1.5rem; }
 
 .stat-card {
   background: var(--card);
@@ -407,6 +409,8 @@ section {
   border: 1.5px solid var(--border);
   margin-bottom: 1.5px;
 }
+
+.work-featured > a { grid-column: 1 / -1; }
 
 .work-card {
   background: var(--card);
@@ -625,6 +629,8 @@ section {
 
 @media (max-width: 900px) {
   nav { padding: 1rem 1.5rem; }
+  .nav-links { gap:0.7rem; flex-wrap:wrap; justify-content:flex-end; }
+  .nav-links a { font-size:0.7rem; letter-spacing:0; }
   .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 4rem; gap: 3rem; }
   section { padding: 5rem 1.5rem; }
   .about-grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -636,6 +642,8 @@ section {
   .hero-stats { grid-template-columns: 1fr 1fr; }
   .skills-grid { grid-template-columns: 1fr; }
 }
+a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.nav-links a { display:inline-flex; align-items:center; min-height:44px; }
 </style>
 </head>
 <body>
@@ -655,34 +663,21 @@ section {
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left fade-up">
-    <div class="hero-eyebrow">AI 업무자동화 기획 · 13년차</div>
+    <div class="hero-eyebrow">신사업·서비스 기획 13년차</div>
     <h1 class="hero-name" style="color:var(--accent);">채영화</h1>
-    <p class="hero-title">Simplifier & Problem Solver</p>
+    <p class="hero-title">사업개발 · 서비스 도입</p>
     <p class="hero-philosophy">
-      기술은 사람을 편하게 하기 위해 존재한다고 믿습니다.<br>
-      그래서 항상 더 빠르고 쉬운 방법을 찾고,<br>
-      새로운 도구를 직접 써보는 사람입니다.
+      제안·수주, 금융 제휴, 서비스 도입을 맡아 온 13년차 기획자입니다.<br>
+      고객과 현장의 요구를 서비스 흐름으로 구체화합니다.
     </p>
-    <a href="#work" class="hero-cta">Work 보기 →</a>
+    <a href="#work" class="hero-cta">대표 사례 보기 →</a>
   </div>
   <div class="hero-right fade-up" style="transition-delay: 0.15s">
-    <div class="hero-stats">
-      <div class="stat-card">
-        <div class="stat-number">13<span>년차</span></div>
-        <div class="stat-label">Years Experience</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">8<span>+</span></div>
-        <div class="stat-label">Industries</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">RFP<span>→</span></div>
-        <div class="stat-label">Proposal to Win</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">AI<span>+</span></div>
-        <div class="stat-label">Rapid Prototyping</div>
-      </div>
+    <div class="hero-stats" style="grid-template-columns:1fr;">
+      <a href="lotte-food.html" class="stat-card" style="color:inherit;text-decoration:none;"><strong>롯데푸드 제안·수주</strong><p class="work-desc">RFP부터 제안서를 단독 작성해 대표의 경쟁 PT 후 수주했습니다.</p></a>
+      <a href="paycense.html" class="stat-card" style="color:inherit;text-decoration:none;"><strong>페이센스 초기 사업 구축</strong><p class="work-desc">대표와 2인으로 서비스를 오픈했고, 직후 사업 방향을 피봇했습니다.</p></a>
+      <a href="career-cases.html#finance" class="stat-card" style="color:inherit;text-decoration:none;"><strong>금융 제휴 확장</strong><p class="work-desc">부산은행 출금을 카카오 제휴로, OK캐쉬백 ATM 포인트 충전을 L포인트로 확장했습니다.</p></a>
+      <a href="career-cases.html#mercedes" class="stat-card" style="color:inherit;text-decoration:none;"><strong>벤츠 현장 도입</strong><p class="work-desc">9개 센터 확산에 기여하고 대구 한 달 상주로 개선점을 전달했습니다.</p></a>
     </div>
   </div>
 </section>
@@ -695,9 +690,8 @@ section {
   </div>
   <div class="about-grid">
     <div class="about-text fade-up">
-      <p>의류학(디자인)을 전공하고 <strong>13년차</strong> IT 서비스 기획자 및 제품 담당자로 일하며, 게임·통신·핀테크·자동차·엔터테인먼트·헬스케어 등 다양한 산업군에서 경험을 쌓았습니다. 최근에는 AI 도구를 익혀 기획안을 직접 프로토타입까지 만들어 검증하는 방식으로 실행 속도를 높이고 있습니다.</p>
-      <p>가장 큰 강점은 <strong>'기획자의 논리'와 '디자이너의 감각'</strong>을 모두 갖췄다는 점입니다. 방대한 데이터와 텍스트 속에서 핵심 메시지를 도출하고, 전체적인 스토리 라인을 구성하여 도표로 구조화합니다.</p>
-      <p>수많은 경쟁 입찰과 임원 보고를 통해 다져진 <strong>제안서 작성 역량</strong>과, 노코드·AI 도구를 활용한 빠른 실행력을 바탕으로 비즈니스 커뮤니케이션의 효율을 높입니다.</p>
+      <p>13년차 신사업·서비스 기획자로, 제안·수주부터 제휴·출시와 현장 운영까지 맡았습니다.</p>
+      <p>고객과 운영자의 업무 흐름을 그리고, 반복 처리는 자동화하며 사람이 판단할 단계를 구분하는 기획을 지향합니다.</p>
       <div class="skills-grid">
         <div class="skill-group">
           <h4>기획 · 설계</h4>
@@ -705,11 +699,11 @@ section {
         </div>
         <div class="skill-group">
           <h4>노코드</h4>
-          <p>Webflow, Wordpress, Framer, FlutterFlow</p>
+          <p>Webflow, WordPress, Shopify, Zapier, Make, Solapi</p>
         </div>
         <div class="skill-group">
           <h4>AI 도구</h4>
-          <p>Claude, ChatGPT, Perplexity, Gamma</p>
+          <p>Claude Code, Codex, Gemini, ChatGPT</p>
         </div>
         <div class="skill-group">
           <h4>문서 · 보고</h4>
@@ -718,10 +712,8 @@ section {
       </div>
     </div>
     <div class="philosophy-block fade-up" style="transition-delay: 0.15s">
-      <p class="quote">"복잡함을 명료함으로 바꾸는 Simplifier"</p>
-      <p>비즈니스 현장에는 언제나 복잡한 데이터와 난해한 요구사항이 존재합니다. 저의 역할은 혼재된 정보 속에서 본질을 파악하여 군더더기를 걷어내고, 누구나 직관적으로 이해할 수 있는 가장 단순한 형태로 재설계하는 것입니다.</p>
-      <br>
-      <p>도구(Tool)에 얽매이지 않고 문제의 핵심을 꿰뚫는 통찰력을 바탕으로, 비즈니스의 복잡한 문제를 해결 가능한 상태로 변화시키는 '문제 해결의 조력자'가 되고자 합니다.</p>
+      <p class="quote">업무 흐름을 설계하는 기획자</p>
+      <p>접수·기록·안내는 자동 처리하고, 고객 요구 해석과 제휴 조건 결정은 담당자가 검토하도록 설계합니다.</p>
     </div>
   </div>
 </section>
@@ -732,8 +724,9 @@ section {
     <span class="section-num">02</span>
     <h2 class="section-title">나의 제안 프레임워크</h2>
   </div>
+  <details><summary style="cursor:pointer;font-weight:600;">RFP 분석부터 실행 계획까지 보기</summary>
   <p class="framework-desc fade-up">
-    단순히 문서를 만드는 것이 아닙니다. RFP를 분석하고, 클라이언트의 언어로 전략을 설득력 있게 구조화하는 반복 검증된 방식입니다.
+    RFP의 요구사항을 확인하고, 고객사의 현황과 경쟁사를 조사합니다. 제안 방향을 화면 시안과 실행 일정으로 구체화합니다.
   </p>
 
   <!-- DIAGRAM -->
@@ -867,6 +860,7 @@ section {
       <p>표·다이어그램·시안을 텍스트보다 앞에 배치합니다.</p>
     </div>
   </div>
+  </details>
 </section>
 
 <!-- WORK -->
@@ -876,6 +870,7 @@ section {
     <h2 class="section-title">Selected Work</h2>
   </div>
 
+  <p class="framework-desc">롯데푸드 제안·수주, 페이센스 초기 구축, 금융 제휴 확장, 벤츠 현장 도입을 중심으로 소개합니다.</p>
   <!-- Featured: 롯데푸드 -->
   <div class="work-featured fade-up">
     <a href="lotte-food.html" style="text-decoration:none; color:inherit; display:block;">
@@ -884,23 +879,29 @@ section {
         <div class="work-tag">제안서 · 수주</div>
         <div class="work-company">Nextculture × Lotte Food</div>
         <h3 class="work-title">롯데푸드 홈페이지 리뉴얼 제안서</h3>
-        <div class="work-role">Proposal Lead — 단독 작업, 수주 성공</div>
-        <span class="work-badge">★★★★★ 기여도</span>
+        <div class="work-role">제안서 작성 담당 · 대표 PT 후 수주</div>
+        <span class="work-badge">RFP 분석 · 제안서 단독 작성</span>
       </div>
       <div>
-        <ul class="work-desc">
-          <li>RFP 분석부터 자료 조사, 전략 수립, 제안서 제작까지 혼자 진행</li>
-          <li>경쟁사(CJ제일제당·동원F&B·SPC) 벤치마킹을 통한 차별화 전략 수립</li>
-          <li>43페이지 제안서 — 현황 분석 → 시안 → 실행 계획까지 완결 구조</li>
-          <li>WBS 기반 단계별 추진 일정 및 리스크 관리 방안 설계</li>
-          <li>대표 발표로 최종 수주 달성</li>
-        </ul>
+        <p class="work-desc">RFP 분석부터 제안서를 혼자 작성했고, 대표의 3개 사 경쟁 PT를 거쳐 수주했습니다.</p>
         <div style="margin-top:1.5rem; font-size:0.78rem; color:var(--accent); font-weight:500;">케이스스터디 보기 →</div>
       </div>
     </div>
     </a>
   </div>
 
+
+<div class="work-secondary fade-up">    <a href="paycense.html" style="text-decoration:none; color:inherit; display:block;">
+    <div class="work-card" style="cursor:pointer;">
+      <div class="work-tag">내부 신사업</div>
+      <div class="work-company">넥스트컬쳐 × 내부 신사업</div>
+      <h3 class="work-title">페이센스 — 초기 사업 구축</h3>
+      <div class="work-role">대표와 2인 추진 · 기획부터 오픈까지</div>
+      <p class="work-desc">대표와 두 사람이 판매 조건·서비스 흐름·홈페이지를 구축해 오픈했고, 직후 사업 방향을 피봇했습니다.</p>
+      <div style="margin-top:auto; padding-top:1.2rem; font-size:0.75rem; color:var(--accent); font-weight:500;">케이스스터디 보기 →</div>
+    </div>
+    </a><a href="career-cases.html#finance" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">금융 제휴 · 서비스 출시</div><div class="work-company">롯데피에스넷</div><h3 class="work-title">ATM 출금·포인트 충전 제휴 확장</h3><div class="work-role">선행 서비스 경험을 다음 제휴로 연결</div><p class="work-desc">부산은행 무카드 출금을 카카오 ATM 출금으로, OK캐쉬백 ATM 포인트 충전을 L포인트로 확장했습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a><a href="career-cases.html#mercedes" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">현장 도입 · 운영 개선</div><div class="work-company">글로벌모터서비스 × 벤츠코리아</div><h3 class="work-title">Mercedes me Adapter 도입·확산</h3><div class="work-role">교육 · 설치 · 앱 연결 · 후속 절차 설계</div><p class="work-desc">9개 센터 확산에 기여하고, 대구에서 한 달간 고객·직원과 일하며 개선점을 보고했습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a><a href="career-cases.html#automation" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">프리랜서 업무자동화</div><div class="work-company">블랙에이트 · 한국블록체인기업진흥협회</div><h3 class="work-title">문의·신청 접수 자동화</h3><div class="work-role">접수 → 기록 → 고객 안내 → 담당자 알림</div><p class="work-desc">문의·신청 정보를 기록하고 신청자와 담당자에게 안내하는 흐름을 자동화했습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a><a href="career-cases.html#publace" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">개인 프로젝트 · 2026.04~현재</div><div class="work-company">Publace</div><h3 class="work-title">공공 유휴공간 찾기 서비스</h3><div class="work-role">서비스 기획 · 구현 · 배포 · 데이터 갱신</div><p class="work-desc">공공 유휴공간 서비스의 기획·구현·배포와 공공데이터 정기 갱신을 직접 맡았습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a></div>
+<details style="margin-top:3rem;"><summary style="cursor:pointer;font-weight:600;min-height:44px;">추가 프로젝트 보기</summary>
   <!-- Secondary work -->
   <div class="work-secondary fade-up">
     <a href="newjeans-ditto.html" style="text-decoration:none; color:inherit; display:block;">
@@ -988,19 +989,7 @@ section {
       <div style="margin-top:auto; padding-top:1.2rem; font-size:0.75rem; color:var(--accent); font-weight:500;">케이스스터디 보기 →</div>
     </div>
     </a>
-    <a href="paycense.html" style="text-decoration:none; color:inherit; display:block;">
-    <div class="work-card" style="cursor:pointer;">
-      <div class="work-tag">내부 신사업</div>
-      <div class="work-company">넥스트컬쳐 × 내부 신사업</div>
-      <h3 class="work-title">Paycense — 사용량 기반 SW</h3>
-      <div class="work-role">시장조사 · 시스템로직 · 홈페이지제작</div>
-      <ul class="work-desc">
-        <li>Adobe·Microsoft 등과 직접 컨택해 시장 검증</li>
-        <li>대표 결정으로 사업 방향 피보팅 후 종료</li>
-      </ul>
-      <div style="margin-top:auto; padding-top:1.2rem; font-size:0.75rem; color:var(--accent); font-weight:500;">케이스스터디 보기 →</div>
-    </div>
-    </a>
+
     <a href="lotte-atm.html" style="text-decoration:none; color:inherit; display:block;">
     <div class="work-card" style="cursor:pointer;">
       <div class="work-tag">UI 개편</div>
@@ -1015,6 +1004,7 @@ section {
     </div>
     </a>
   </div>
+</details>
 </section>
 
 <!-- CAREER -->
@@ -1025,65 +1015,64 @@ section {
   </div>
   <div class="career-timeline">
     <div class="career-item fade-up">
-      <div class="career-period">2024.07 — 현재</div>
-      <div class="career-company">펩핀치 (개인 프로젝트)</div>
-      <span class="career-role-tag">AI 서비스 개인 프로젝트</span>
-      <p class="career-detail">AI 도구를 활용해 Publace·IdalTrip·EatScan 등 공공데이터 기반 서비스를 직접 기획·프로토타입·배포. Publace의 공공데이터 정기 자동 갱신, 주식 데이터를 매일 자동 수집하는 펩스탁(pepstocks.com)을 만들며 자동화를 익혔고, 현재 n8n으로 업무 자동화를 공부하고 있습니다. 정부·공공기관 공모전 다수 제출.</p>
-    </div>
-    <div class="career-item fade-up">
-      <div class="career-period">2025.03 — 2025.09</div>
+      <div class="career-period">2025.03 — 2025.09 · 3~5월 사전 참여, 6월 정식 입사</div>
       <div class="career-company">웰리스 헬스케어</div>
       <span class="career-role-tag">임원(CPO)</span>
-      <p class="career-detail">중장년 여성 대상 헬스케어 앱 '웰리스' 제품 전략·서비스 기획 총괄. 한국의료재단과 MOU 체결, 건강검진 데이터 활용 AI 맞춤 기능 설계, 랜딩페이지 노코드 개발.</p>
+      <p class="career-detail">중장년 여성 대상 헬스케어 앱의 제품 전략·서비스 기획을 맡았습니다. 건강검진 데이터 기반 AI 맞춤 기능과 제휴·랜딩페이지를 기획했습니다.</p>
     </div>
     <div class="career-item fade-up">
-      <div class="career-period">2023.07 — 2024.04</div>
+      <div class="career-period">블랙에이트 2023.07 — 09 / 협회 2024.03 — 04</div>
       <div class="career-company">블랙에이트 · 한국블록체인기업진흥협회</div>
       <span class="career-role-tag">계약직 · 프리랜서</span>
-      <p class="career-detail">홈페이지 문의·교육생 신청이 시트 기록, 확인 메일, SMS, Slack 알림으로 동시에 처리되도록 업무 자동화 구축(Zapier·Make·Solapi). 홈페이지 기획·노코드 개발(Webflow, Wordpress).</p>
+      <p class="career-detail">홈페이지와 교육생 모집 페이지를 기획·제작했습니다. 문의·신청을 시트 기록과 고객·담당자 메일·문자·Slack 알림으로 연결했습니다.</p>
     </div>
     <div class="career-item fade-up">
       <div class="career-period">2022.01 — 2023.04</div>
       <div class="career-company">Theethru (시스루)</div>
       <span class="career-role-tag">PM · PO</span>
-      <p class="career-detail">HYBE 소속 아티스트(BTS, TXT, NewJeans, BOYNEXTDOOR 등) 프로모션 웹 기획서 시각화 및 UI/UX 설계. 신규 사업 아이디어 제출·시장 분석, 내부 운영 관리. 회사 차원에서 수주한 토피아에듀케이션 시스템 QA 외주 수행. 프리랜서 6개월 후 정규직 전환.</p>
+      <p class="career-detail">HYBE 아티스트·레이블 웹 프로젝트를 기획·출시하고 여러 팀의 일정과 개발·QA를 조율했습니다. 신규 사업 기획과 내부 운영, 회사가 수주한 토피아 시스템 QA를 수행했습니다.</p>
     </div>
     <div class="career-item fade-up">
       <div class="career-period">2021.04 — 2021.12</div>
       <div class="career-company">넥스트컬쳐</div>
       <span class="career-role-tag">PM · PO</span>
-      <p class="career-detail">경쟁 입찰 제안서(RFP) 디자인 및 편집 총괄. 롯데푸드 수주, 가스 AMI 기획 및 프로토타입 제작. 신규 사업 피치덱 제작.</p>
+      <p class="career-detail">롯데푸드 제안서를 단독 작성해 대표의 경쟁 PT 후 수주했습니다. 대표와 페이센스 초기 사업을 구축·오픈하고, 가스 AMI 기획·프로토타입을 제작했습니다.</p>
     </div>
     <div class="career-item fade-up">
       <div class="career-period">2018.10 — 2021.03</div>
       <div class="career-company">글로벌모터서비스</div>
       <span class="career-role-tag">전략기획팀 과장</span>
-      <p class="career-detail">벤츠코리아 Mercedes me Adapter 전국 도입 주도(2020): 교육부터 현장 출동까지 운영 절차 설계, 전 세계 도입국 중 한국 성과 최고 평가로 2차 사업 수주, 9개 서비스센터로 확장. 신규 사업 기획, 매출 분석(손익·매출 예측), 비딩 제안서 작성.</p>
+      <p class="career-detail">벤츠 Mercedes me Adapter 도입 운영을 기획하고, 6개 딜러사·9개 센터 확산에 기여했습니다. 대구에서 한 달간 고객·직원과 일하며 개선점을 보고하고, 신사업 손익 분석과 제안을 맡았습니다.</p>
     </div>
     <div class="career-item fade-up">
       <div class="career-period">2015.05 — 2018.09</div>
       <div class="career-company">롯데피에스넷</div>
       <span class="career-role-tag">신사업개발팀 대리</span>
-      <p class="career-detail">핀테크/금융 서비스(카카오뱅크, 카카오페이, 부산은행 등) 제휴 신사업 다수 출시. ATM 신규 서비스 출시 기획. 키오스크 UI 화면 흐름도 설계.</p>
+      <p class="career-detail">부산은행 NFC 출금을 카카오뱅크·카카오페이 ATM 출금 제휴로 확장했습니다. OK캐쉬백·L포인트 ATM 포인트 충전과 서비스 흐름·화면·정산·VOC를 담당했습니다.</p>
     </div>
     <div class="career-item fade-up">
-      <div class="career-period">2009.01 — 2015.05</div>
+      <div class="career-period">2009~2015년 중 주요 경력</div>
       <div class="career-company">초기 경력</div>
       <span class="career-role-tag">BI분석 · 게임기획</span>
-      <p class="career-detail">SK텔레콤·SK플래닛(T스토어 BI분석, 고객만족도 89%→95%·국내1위 달성) · 제이투제이랩(모바일 게임 기획, 해외 퍼블리싱 계약) · 그린맨파워(넷마블 상주, 서비스 품질관리).</p>
+      <p class="career-detail">SK텔레콤·SK플래닛에서 T store BI 분석·고객지원 운영을 맡아 고객만족도 89%→95% 개선에 기여했습니다. 제이투제이랩 게임 운영·분석과 넷마블 서비스 품질관리를 수행했습니다.</p>
     </div>
   </div>
 </section>
 
+<section id="learning" class="framework">
+  <div class="section-header"><h2 class="section-title">최근 작업과 학습</h2></div>
+  <p class="framework-desc">개인 AI 서비스 프로젝트 · 2026.04 — 현재<br>Publace의 서비스 기획·구현·배포와 공공데이터 정기 갱신을 직접 수행하고 있습니다. 개인 프로젝트는 회사 재직 경력과 별도로 소개합니다.</p>
+  <div class="principle"><h4>n8n 업무자동화 학습 · 2026.09 — 현재</h4><p>유튜브 쇼츠 제작, 마케팅 소재 생성과 게시 흐름을 배우고 있습니다. 기존의 제안·서비스·운영 경험에 자동화를 더해, 반복 처리와 사람의 검토가 필요한 단계를 구분하는 기획에 적용하려 합니다.</p></div>
+</section>
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="section-header fade-up" style="justify-content: center; margin-bottom: 0;">
     <h2 class="section-title" style="font-size: clamp(2rem, 5vw, 3.5rem);">함께 일해요</h2>
   </div>
-  <p class="contact-sub fade-up">문서 기획, 제안서 작성, 서비스 기획 등<br>어떤 이야기든 편하게 연락 주세요.</p>
+  <p class="contact-sub fade-up">신사업·서비스 기획, AX·AI 업무자동화 기획<br>사업 검토부터 서비스 도입과 현장 운영까지 맡겠습니다.</p>
   <div class="contact-links fade-up">
     <a href="mailto:chaejenn@gmail.com" class="contact-link">✉ chaejenn@gmail.com</a>
-    <a href="https://www.linkedin.com/in/chae00123/" target="_blank" class="contact-link">↗ LinkedIn</a>
+    <a href="https://www.linkedin.com/in/chae00123/" target="_blank" rel="noopener noreferrer" class="contact-link">↗ LinkedIn</a>
   </div>
 </section>
 
