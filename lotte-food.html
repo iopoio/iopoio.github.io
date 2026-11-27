@@ -34,6 +34,8 @@
 html { scroll-behavior: smooth; font-size: 18px; }
 
 body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
   font-family: 'Pretendard', sans-serif;
   background: var(--bg);
   color: var(--ink);
@@ -472,6 +474,50 @@ nav {
   .case-nav-item + .case-nav-item { border-left: none; border-top: 1px solid var(--border); }
   .case-nav-item { padding: 2rem 1.5rem; }
 }
+/* mobile-qa */
+
+img, svg { max-width: 100%; height: auto; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 900px) {
+  html, body { overflow-x: hidden; }
+  body { word-break: keep-all; overflow-wrap: break-word; }
+  nav { padding: 0.45rem 1rem; gap: 0.6rem; }
+  .nav-back, .nav-logo {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    letter-spacing: 0;
+  }
+  .nav-back { font-size: 15px; }
+  .case-hero { padding: 88px 1.2rem 2.4rem !important; gap: 2rem !important; }
+  .case-content { padding: 3rem 1.2rem !important; }
+  .meta-item { padding: 1rem 1rem; }
+  .case-section p,
+  .problem-card p,
+  .approach-step-content p,
+  .outcome-card p,
+  .retro-block p,
+  .image-slot .slot-desc { font-size: 16px; }
+  .benchmark-table { min-width: 640px; font-size: 15px; margin-top: 0; }
+  .benchmark-table th, .benchmark-table td { font-size: 15px; padding: 0.7rem 0.8rem; word-break: keep-all; }
+  .table-scroll { margin-top: 1.5rem; }
+  .case-nav-item { padding: 1.35rem 1.2rem; }
+  a[href^="mailto:"] { font-size: 15px !important; display: inline-flex; align-items: center; min-height: 44px; }
+  .case-hero + * , footer p, [style*="font-size: 0.7rem"] { }
+}
+@media (max-width: 900px) {
+  /* footnotes / captions stay readable */
+  .image-slot .slot-label { font-size: 13px; }
+  footer p, .page-foot p, p[style*="font-size: 0.7rem"] { font-size: 15px !important; }
+}
+
+
+@media (max-width: 900px) {
+  .case-content { overflow-x: clip; max-width: 100%; }
+  .table-scroll, .ia-grid-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ia-grid-scroll > div { min-width: 640px; }
+}
+
 </style>
 </head>
 <body>
@@ -562,7 +608,7 @@ nav {
       제안의 근거를 만들기 위해 동종 업계 주요 3사(CJ제일제당, 동원F&B, SPC삼립)의 홈페이지를 직접 분석했습니다.
       메뉴 구조, 첫 화면 구성, 모바일 대응 방식을 비교하여 <strong>"반응형 웹 방식의 간결한 홈페이지 구성"</strong>이라는 제안 방향을 도출했습니다.
     </p>
-    <table class="benchmark-table">
+    <div class="table-scroll"><table class="benchmark-table">
       <thead>
         <tr>
           <th>구분</th>
@@ -595,7 +641,7 @@ nav {
           <td><strong>반응형 스크롤 방식 채택</strong></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <!-- 03. 나의 접근 방식 -->
@@ -654,7 +700,7 @@ nav {
     <!-- IA 구조도 -->
     <div style="margin-top:2rem; background:var(--card); border:1.5px solid var(--border); padding:2.5rem 2rem;">
       <p style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:1.8rem;">홈페이지 IA 구조 — 기능정의서 기반</p>
-      <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--border);">
+      <div class="ia-grid-scroll"><div style="display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--border); min-width:640px;">
         <!-- Headers -->
         <div style="background:var(--ink); color:var(--bg); padding:0.7rem 0.5rem; text-align:center; font-size:0.72rem; font-weight:600;">COMPANY</div>
         <div style="background:var(--ink); color:var(--bg); padding:0.7rem 0.5rem; text-align:center; font-size:0.72rem; font-weight:600;">BRANDS</div>
@@ -681,14 +727,14 @@ nav {
         <div style="background:var(--card); padding:0.5rem; font-size:0.75rem; color:var(--ink-muted);">윤리경영</div>
         <div style="background:var(--card); padding:0.5rem; font-size:0.75rem; color:var(--ink-muted);"></div>
         <div style="background:var(--card); padding:0.5rem; font-size:0.75rem; color:var(--ink-muted);">찾아오시는 길</div>
-      </div>
+      </div></div>
       <p style="margin-top:1rem; font-size:0.75rem; color:var(--ink-muted);">* 기능정의서 기준 총 41개 기능 항목 / 메인 포함 7개 섹션</p>
     </div>
 
     <!-- 요구사항 명세 샘플 -->
     <div style="margin-top:2rem;">
       <p style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:1.2rem;">요구사항명세서 샘플 — LF-RQ 시리즈</p>
-      <table class="benchmark-table">
+      <div class="table-scroll"><table class="benchmark-table">
         <thead>
           <tr>
             <th>RQ-ID</th>
@@ -729,7 +775,7 @@ nav {
             <td>SSO 연계로 롯데푸드몰 원클릭 구매 / 브랜드별 브랜드관 생성</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
 
     <!-- 제안서 슬라이드 -->

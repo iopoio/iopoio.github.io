@@ -31,7 +31,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; font-size: 18px; }
+html { scroll-behavior: smooth; font-size: 18px; word-break: keep-all; overflow-wrap: break-word; }
 
 body {
   max-width: 1440px;
@@ -43,6 +43,8 @@ body {
   font-size: 18px;
   line-height: 1.7;
   overflow-x: hidden;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 /* ── NOISE TEXTURE OVERLAY ── */
@@ -101,15 +103,17 @@ nav {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 0 4rem;
+  padding: 0 4rem 2.5rem;
   align-items: center;
-  gap: 4rem;
+  gap: 3.5rem;
   padding-top: 80px;
+  box-sizing: border-box;
 }
 
 .hero-left {
-  padding-right: 2rem;
+  padding-right: 1.5rem;
   text-align: left;
+  max-width: none;
 }
 
 .hero-eyebrow {
@@ -188,13 +192,38 @@ nav {
 
 .hero-stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
   gap: 1.5px;
   background: var(--border);
   border: 1.5px solid var(--border);
 }
 
-.hero-right .stat-card { padding:1.25rem 1.5rem; }
+.hero-right .stat-card {
+  padding: 1.35rem 1.5rem;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-right .stat-card strong {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  word-break: keep-all;
+}
+.hero-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+.hero-items li + li { margin-top: 0.1rem; }
 
 .stat-card {
   background: var(--card);
@@ -498,10 +527,27 @@ section {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5px;
-  background: var(--border);
-  border: 1.5px solid var(--border);
-  border-top: none;
+  background: transparent;
+  border: none;
 }
+.work-secondary .work-card {
+  border: 1.5px solid var(--border);
+}
+.work-group {
+  margin: 2.4rem 0 0.8rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.work-secondary.with-top {
+  border-top: 1.5px solid var(--border);
+}
+.learning-list { display: flex; flex-direction: column; gap: 1.2rem; max-width: 760px; }
+.learning-item h4 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+.learning-item p { color: var(--ink-muted); font-size: 0.95rem; line-height: 1.8; }
+.learning-item a { color: var(--accent); }
 
 /* ── CAREER ── */
 .career { background: var(--bg);
@@ -585,7 +631,7 @@ section {
   font-size: 1.05rem;
   color: rgba(245,242,236,0.5);
   margin-bottom: 3rem;
-  max-width: 400px;
+  max-width: 520px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -627,23 +673,107 @@ section {
   transform: translateY(0);
 }
 
+.nav-logo { white-space: nowrap; flex: none; }
+
+.nav-menu-input { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.nav-menu-btn { display: none; }
 @media (max-width: 900px) {
-  nav { padding: 1rem 1.5rem; }
-  .nav-links { gap:0.7rem; flex-wrap:wrap; justify-content:flex-end; }
-  .nav-links a { font-size:0.7rem; letter-spacing:0; }
-  .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 4rem; gap: 3rem; }
-  section { padding: 5rem 1.5rem; }
+  nav { position: fixed; flex-wrap: nowrap; background: var(--bg); }
+  .nav-logo { min-height: 44px; display: inline-flex; align-items: center; }
+  .nav-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    cursor: pointer;
+    border-radius: 6px;
+    flex: none;
+  }
+  .nav-menu-btn span,
+  .nav-menu-btn span::before,
+  .nav-menu-btn span::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--ink);
+    position: relative;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .nav-menu-btn span::before,
+  .nav-menu-btn span::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .nav-menu-btn span::before { top: -6px; }
+  .nav-menu-btn span::after { top: 6px; }
+  .nav-menu-input:checked + .nav-menu-btn span { background: transparent; }
+  .nav-menu-input:checked + .nav-menu-btn span::before { top: 0; transform: rotate(45deg); }
+  .nav-menu-input:checked + .nav-menu-btn span::after { top: 0; transform: rotate(-45deg); }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.4rem 0 0.8rem;
+    background: var(--bg);
+    z-index: 101;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+  .nav-menu-input:checked ~ .nav-links { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 1.2rem;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    box-sizing: border-box;
+  }
+  .hero { grid-template-columns: 1fr; min-height: auto; padding: 6rem 1.25rem 2.6rem; gap: 2rem; align-items: start; }
+  section { padding: 3.6rem 1.25rem; }
+  summary { min-height: 44px; display: flex; align-items: center; }
+  a[href*="publace"], a[href*="pepstocks"] { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+@media (max-width: 900px) {
+  nav { padding: 0.45rem 1rem; gap: 0.6rem; }
+  .hero-stats { grid-template-columns: 1fr; grid-template-rows: none; }
   .about-grid { grid-template-columns: 1fr; gap: 3rem; }
   .steps-grid { grid-template-columns: 1fr; }
   .framework-principles { grid-template-columns: 1fr; }
   .work-featured { grid-template-columns: 1fr; }
   .work-card.large { grid-template-columns: 1fr; gap: 1.5rem; }
   .work-secondary { grid-template-columns: 1fr; }
-  .hero-stats { grid-template-columns: 1fr 1fr; }
   .skills-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hero-stats { grid-template-columns: 1fr; }
+  .hero-right .stat-card { padding: 1.15rem 1.2rem; }
+  .hero-name { font-size: clamp(2.6rem, 14vw, 3.6rem); }
+  .work-card { padding: 1.6rem 1.35rem; }
+  .work-title { font-size: 1.32rem; }
+  .career-role-tag { white-space: normal; }
 }
 a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 .nav-links a { display:inline-flex; align-items:center; min-height:44px; }
+
+@media (max-width: 900px) {
+  .framework-diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 1.2rem 1rem !important; }
+  .framework-diagram svg { min-width: 680px; width: 680px; height: auto; }
+}
+
 </style>
 </head>
 <body>
@@ -651,6 +781,8 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outlin
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">채영화</a>
+  <input type="checkbox" id="nav-menu" class="nav-menu-input">
+  <label for="nav-menu" class="nav-menu-btn" aria-label="메뉴 열기"><span></span></label>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#framework">Framework</a></li>
@@ -665,19 +797,39 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outlin
   <div class="hero-left fade-up">
     <div class="hero-eyebrow">신사업·서비스 기획 13년차</div>
     <h1 class="hero-name" style="color:var(--accent);">채영화</h1>
-    <p class="hero-title">사업개발 · 서비스 도입</p>
+    <p class="hero-title">사업개발 · 서비스 도입 · 업무자동화</p>
     <p class="hero-philosophy">
       제안·수주, 금융 제휴, 서비스 도입을 맡아 온 13년차 기획자입니다.<br>
-      고객과 현장의 요구를 서비스 흐름으로 구체화합니다.
+      고객과 현장의 요구를 서비스 흐름으로 구체화합니다.<br>
+      반복되는 기록과 안내는 자동으로 처리하고, 판단이 필요한 일에 사람이 집중할 수 있게 돕는 방식으로 자동화를 만들어 왔습니다.
     </p>
     <a href="#work" class="hero-cta">대표 사례 보기 →</a>
   </div>
   <div class="hero-right fade-up" style="transition-delay: 0.15s">
-    <div class="hero-stats" style="grid-template-columns:1fr;">
-      <a href="lotte-food.html" class="stat-card" style="color:inherit;text-decoration:none;"><strong>롯데푸드 제안·수주</strong><p class="work-desc">RFP부터 제안서를 단독 작성해 대표의 경쟁 PT 후 수주했습니다.</p></a>
-      <a href="paycense.html" class="stat-card" style="color:inherit;text-decoration:none;"><strong>페이센스 초기 사업 구축</strong><p class="work-desc">대표와 2인으로 서비스를 오픈했고, 직후 사업 방향을 피봇했습니다.</p></a>
-      <a href="career-cases.html#finance" class="stat-card" style="color:inherit;text-decoration:none;"><strong>금융 제휴 확장</strong><p class="work-desc">부산은행 출금을 카카오 제휴로, OK캐쉬백 ATM 포인트 충전을 L포인트로 확장했습니다.</p></a>
-      <a href="career-cases.html#mercedes" class="stat-card" style="color:inherit;text-decoration:none;"><strong>벤츠 현장 도입</strong><p class="work-desc">9개 센터 확산에 기여하고 대구 한 달 상주로 개선점을 전달했습니다.</p></a>
+    <div class="hero-stats">
+      <a href="career-cases.html#automation" class="stat-card" style="color:inherit;text-decoration:none;">
+        <strong>업무자동화·AI 구현</strong>
+        <ul class="hero-items">
+          <li>문의·신청 자동화</li>
+          <li>Publace · pepstocks</li>
+          <li>업계 뉴스 브리핑</li>
+        </ul>
+      </a>
+      <a href="#work" class="stat-card" style="color:inherit;text-decoration:none;">
+        <strong>서비스 기획</strong>
+        <ul class="hero-items">
+          <li>시스루 HYBE 웹 프로젝트 17건</li>
+          <li>벤츠 도입 절차·교육</li>
+        </ul>
+      </a>
+      <a href="#work" class="stat-card" style="color:inherit;text-decoration:none;">
+        <strong>사업개발</strong>
+        <ul class="hero-items">
+          <li>롯데푸드 경쟁 PT 수주</li>
+          <li>페이센스 초기 사업</li>
+          <li>ATM 카카오·OK캐쉬백 제휴</li>
+        </ul>
+      </a>
     </div>
   </div>
 </section>
@@ -691,7 +843,7 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outlin
   <div class="about-grid">
     <div class="about-text fade-up">
       <p>13년차 신사업·서비스 기획자로, 제안·수주부터 제휴·출시와 현장 운영까지 맡았습니다.</p>
-      <p>고객과 운영자의 업무 흐름을 그리고, 반복 처리는 자동화하며 사람이 판단할 단계를 구분하는 기획을 지향합니다.</p>
+      <p>고객과 현장의 업무 흐름을 정리하고, 반복되는 처리는 자동화해, 판단이 필요한 일에 사람이 집중할 수 있게 돕는 일을 해 왔습니다.</p>
       <div class="skills-grid">
         <div class="skill-group">
           <h4>기획 · 설계</h4>
@@ -702,8 +854,16 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outlin
           <p>Webflow, WordPress, Shopify, Zapier, Make, Solapi</p>
         </div>
         <div class="skill-group">
+          <h4>자동화</h4>
+          <p>Make, Zapier, n8n(셀프호스팅), Solapi, Webhook, Google Apps Script</p>
+        </div>
+        <div class="skill-group">
+          <h4>데이터 · 개발</h4>
+          <p>Python, TypeScript, JavaScript, REST API, GitHub Actions, Vercel, Cloudflare</p>
+        </div>
+        <div class="skill-group">
           <h4>AI 도구</h4>
-          <p>Claude Code, Codex, Gemini, ChatGPT</p>
+          <p>Claude, Codex, Gemini, ChatGPT</p>
         </div>
         <div class="skill-group">
           <h4>문서 · 보고</h4>
@@ -712,8 +872,8 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outlin
       </div>
     </div>
     <div class="philosophy-block fade-up" style="transition-delay: 0.15s">
-      <p class="quote">업무 흐름을 설계하는 기획자</p>
-      <p>접수·기록·안내는 자동 처리하고, 고객 요구 해석과 제휴 조건 결정은 담당자가 검토하도록 설계합니다.</p>
+      <p class="quote">업무 흐름을 설계하고, 자동화는 직접 만드는 기획자</p>
+      <p>접수·기록·안내는 자동으로 처리하고, 사람이 고객의 요구를 해석하거나 제휴 조건을 판단하는 일에 집중할 수 있게 흐름을 나눠 왔습니다.</p>
     </div>
   </div>
 </section>
@@ -730,7 +890,7 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outlin
   </p>
 
   <!-- DIAGRAM -->
-  <div class="fade-up" style="margin-bottom: 3rem; background: var(--card); border: 1.5px solid var(--border); padding: 2.5rem 2rem; text-align:center;">
+  <div class="framework-diagram fade-up" style="margin-bottom: 3rem; background: var(--card); border: 1.5px solid var(--border); padding: 2.5rem 2rem; text-align:center;">
     <svg width="100%" viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard',sans-serif; overflow:visible; display:block; margin:0 auto;">
       <defs>
         <marker id="fw-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -870,7 +1030,7 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outlin
     <h2 class="section-title">Selected Work</h2>
   </div>
 
-  <p class="framework-desc">롯데푸드 제안·수주, 페이센스 초기 구축, 금융 제휴 확장, 벤츠 현장 도입을 중심으로 소개합니다.</p>
+  <p class="framework-desc">롯데푸드 제안·수주, 페이센스 초기 구축, 금융 제휴 확장, 벤츠 현장 도입을 중심으로 소개하고, 직접 만든 자동화·웹 서비스도 이어서 소개합니다.</p>
   <!-- Featured: 롯데푸드 -->
   <div class="work-featured fade-up">
     <a href="lotte-food.html" style="text-decoration:none; color:inherit; display:block;">
@@ -900,7 +1060,10 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outlin
       <p class="work-desc">대표와 두 사람이 판매 조건·서비스 흐름·홈페이지를 구축해 오픈했고, 직후 사업 방향을 피봇했습니다.</p>
       <div style="margin-top:auto; padding-top:1.2rem; font-size:0.75rem; color:var(--accent); font-weight:500;">케이스스터디 보기 →</div>
     </div>
-    </a><a href="career-cases.html#finance" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">금융 제휴 · 서비스 출시</div><div class="work-company">롯데피에스넷</div><h3 class="work-title">ATM 출금·포인트 충전 제휴 확장</h3><div class="work-role">선행 서비스 경험을 다음 제휴로 연결</div><p class="work-desc">부산은행 무카드 출금을 카카오 ATM 출금으로, OK캐쉬백 ATM 포인트 충전을 L포인트로 확장했습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a><a href="career-cases.html#mercedes" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">현장 도입 · 운영 개선</div><div class="work-company">글로벌모터서비스 × 벤츠코리아</div><h3 class="work-title">Mercedes me Adapter 도입·확산</h3><div class="work-role">교육 · 설치 · 앱 연결 · 후속 절차 설계</div><p class="work-desc">9개 센터 확산에 기여하고, 대구에서 한 달간 고객·직원과 일하며 개선점을 보고했습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a><a href="career-cases.html#automation" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">프리랜서 업무자동화</div><div class="work-company">블랙에이트 · 한국블록체인기업진흥협회</div><h3 class="work-title">문의·신청 접수 자동화</h3><div class="work-role">접수 → 기록 → 고객 안내 → 담당자 알림</div><p class="work-desc">문의·신청 정보를 기록하고 신청자와 담당자에게 안내하는 흐름을 자동화했습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a><a href="career-cases.html#publace" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">개인 프로젝트 · 2026.04~현재</div><div class="work-company">Publace</div><h3 class="work-title">공공 유휴공간 찾기 서비스</h3><div class="work-role">서비스 기획 · 구현 · 배포 · 데이터 갱신</div><p class="work-desc">공공 유휴공간 서비스의 기획·구현·배포와 공공데이터 정기 갱신을 직접 맡았습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a></div>
+    </a><a href="career-cases.html#finance" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">금융 제휴 · 서비스 출시</div><div class="work-company">롯데피에스넷</div><h3 class="work-title">ATM 출금·포인트 충전 제휴 확장</h3><div class="work-role">선행 서비스 경험을 다음 제휴로 연결</div><p class="work-desc">부산은행 무카드 출금을 카카오 ATM 출금으로, OK캐쉬백 ATM 포인트 충전을 L포인트로 확장했습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a><a href="career-cases.html#mercedes" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">현장 도입 · 운영 개선</div><div class="work-company">글로벌모터서비스 × 벤츠코리아</div><h3 class="work-title">Mercedes me Adapter 도입·확산</h3><div class="work-role">교육 · 설치 · 앱 연결 · 후속 절차 설계</div><p class="work-desc">벤츠 교육을 수강한 뒤 업무 프로세스를 정리했고, 6개 딜러사·9개 서비스센터 확산에 기여했습니다. 대구에서 한 달간 고객·직원과 일하며 개선점을 보고했습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a><a href="career-cases.html#automation" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">프리랜서 업무자동화</div><div class="work-company">블랙에이트 · 한국블록체인기업진흥협회</div><h3 class="work-title">문의·신청 접수 자동화</h3><div class="work-role">접수 → 기록 → 고객 안내 → 담당자 알림</div><p class="work-desc">문의·신청 정보를 기록하고 신청자와 담당자에게 안내하는 흐름을 자동화했습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a><a href="career-cases.html#publace" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">개인 프로젝트 · 2026.04~현재</div><div class="work-company">Publace</div><h3 class="work-title">공공시설 지도 서비스</h3><div class="work-role">서비스 기획 · 구현 · 배포 · 데이터 갱신</div><p class="work-desc">공공 API로 정보를 모아 지도로 보여주고, GitHub Actions와 정기 스케줄로 자동 갱신되는 서비스를 직접 만들어 운영하고 있습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a>
+    <a href="career-cases.html#pepstocks" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">개인 프로젝트</div><div class="work-company">pepstocks</div><h3 class="work-title">주식 흐름 사이트</h3><div class="work-role">API 수집 · Gemini 요약 · 자동 갱신</div><p class="work-desc">FRED·공공데이터포털 API로 시장 데이터를 수집하고 Gemini로 뉴스를 요약하는 Python 파이프라인이 매일 아침 자동으로 갱신됩니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a>
+    <a href="career-cases.html#apps-script" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">개인 프로젝트 · 2026</div><div class="work-company">Google Apps Script · Gemini</div><h3 class="work-title">업계 뉴스 브리핑</h3><div class="work-role">시트 수집 · 선별·요약 · 메일 발송</div><p class="work-desc">RSS를 모아 Gemini로 선별·요약한 뒤, 목록에 없는 링크는 코드가 걸러 내고 브리핑 메일을 보내도록 만들었습니다. 2026. 11. 25 실제 시트에서 실행해 메일을 받았습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a>
+    <a href="career-cases.html#n8n" style="text-decoration:none;color:inherit;display:block;"><div class="work-card"><div class="work-tag">학습 프로젝트 · 2026</div><div class="work-company">n8n</div><h3 class="work-title">뉴스 요약 뉴스레터</h3><div class="work-role">n8n을 배우면서 만든 프로젝트</div><p class="work-desc">n8n을 직접 설치해 배우면서, 연합뉴스 RSS를 Gemini로 요약한 뒤 Gmail로 보내는 워크플로를 만들어 보았습니다.</p><div style="margin-top:auto;padding-top:1.2rem;color:var(--accent);font-size:0.8rem;">사례 자세히 보기 →</div></div></a></div>
 <details style="margin-top:3rem;"><summary style="cursor:pointer;font-weight:600;min-height:44px;">추가 프로젝트 보기</summary>
   <!-- Secondary work -->
   <div class="work-secondary fade-up">
@@ -1015,61 +1178,102 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outlin
   </div>
   <div class="career-timeline">
     <div class="career-item fade-up">
-      <div class="career-period">2025.03 — 2025.09 · 3~5월 사전 참여, 6월 정식 입사</div>
+      <div class="career-period">2025.03 — 2025.10</div>
       <div class="career-company">웰리스 헬스케어</div>
-      <span class="career-role-tag">임원(CPO)</span>
-      <p class="career-detail">중장년 여성 대상 헬스케어 앱의 제품 전략·서비스 기획을 맡았습니다. 건강검진 데이터 기반 AI 맞춤 기능과 제휴·랜딩페이지를 기획했습니다.</p>
+      <span class="career-role-tag">PO · CPO</span>
+      <p class="career-detail">중장년 여성 대상 헬스케어 앱의 제품 전략·서비스 기획을 맡았습니다. 사용자 조사, 건강검진 데이터 기반 AI 맞춤 기능, 제휴·노코드 랜딩페이지를 기획했습니다.</p>
     </div>
     <div class="career-item fade-up">
-      <div class="career-period">블랙에이트 2023.07 — 09 / 협회 2024.03 — 04</div>
-      <div class="career-company">블랙에이트 · 한국블록체인기업진흥협회</div>
-      <span class="career-role-tag">계약직 · 프리랜서</span>
-      <p class="career-detail">홈페이지와 교육생 모집 페이지를 기획·제작했습니다. 문의·신청을 시트 기록과 고객·담당자 메일·문자·Slack 알림으로 연결했습니다.</p>
+      <div class="career-period">2024.03 — 2024.04</div>
+      <div class="career-company">한국블록체인기업진흥협회</div>
+      <span class="career-role-tag">마케팅기획 · 임시직·프리랜서</span>
+      <p class="career-detail">교육생 모집 홈페이지를 기획·제작했습니다(Webflow). 신청 내용이 자동으로 정리되고, 신청자와 담당자에게 메일·문자(Solapi)와 Slack 알림이 가도록 Make·Zapier로 연결했습니다.</p>
     </div>
     <div class="career-item fade-up">
-      <div class="career-period">2022.01 — 2023.04</div>
-      <div class="career-company">Theethru (시스루)</div>
-      <span class="career-role-tag">PM · PO</span>
-      <p class="career-detail">HYBE 아티스트·레이블 웹 프로젝트를 기획·출시하고 여러 팀의 일정과 개발·QA를 조율했습니다. 신규 사업 기획과 내부 운영, 회사가 수주한 토피아 시스템 QA를 수행했습니다.</p>
+      <div class="career-period">2023.07 — 2023.10</div>
+      <div class="career-company">블랙에이트</div>
+      <span class="career-role-tag">웹개발 · 임시직·프리랜서</span>
+      <p class="career-detail">사업 소개서와 홈페이지(Figma·WordPress), 마케팅 랜딩페이지(Webflow)를 기획·제작했습니다. 홈페이지 문의 Slack 알림을 Zapier로 만든 뒤 Make로 옮겨, 문의마다 시트 기록·Slack 알림·고객 안내 메일·대표 알림 메일이 함께 가도록 확장했습니다.</p>
+    </div>
+    <div class="career-item fade-up">
+      <div class="career-period">2022.01 — 2023.05</div>
+      <div class="career-company">시스루 (Theethru)</div>
+      <span class="career-role-tag">서비스기획 · Product Manager</span>
+      <p class="career-detail">2022.01–06은 프리랜서, 2022.07–2023.05은 Product Manager로 일했습니다. HYBE 및 소속 레이블(빅히트 뮤직, 쏘스뮤직, 어도어 등) 웹 프로젝트 기획·출시와 개발·QA 조율, 신규 사업 기획과 내부 운영을 맡았습니다. 회사가 수주한 토피아 시스템 QA도 수행했습니다.</p>
     </div>
     <div class="career-item fade-up">
       <div class="career-period">2021.04 — 2021.12</div>
       <div class="career-company">넥스트컬쳐</div>
-      <span class="career-role-tag">PM · PO</span>
-      <p class="career-detail">롯데푸드 제안서를 단독 작성해 대표의 경쟁 PT 후 수주했습니다. 대표와 페이센스 초기 사업을 구축·오픈하고, 가스 AMI 기획·프로토타입을 제작했습니다.</p>
+      <span class="career-role-tag">사업기획 · Product Owner</span>
+      <p class="career-detail">롯데푸드 홈페이지 리뉴얼 제안서를 단독 작성해, 대표가 발표한 3개 사 경쟁 PT를 거쳐 수주했습니다. 신규 사업·e커머스 플랫폼 기획, 페이센스 초기 사업의 기획부터 오픈, 가스 AMI 서비스 기획과 프로토타입 제작을 맡았습니다.</p>
     </div>
     <div class="career-item fade-up">
       <div class="career-period">2018.10 — 2021.03</div>
       <div class="career-company">글로벌모터서비스</div>
-      <span class="career-role-tag">전략기획팀 과장</span>
-      <p class="career-detail">벤츠 Mercedes me Adapter 도입 운영을 기획하고, 6개 딜러사·9개 센터 확산에 기여했습니다. 대구에서 한 달간 고객·직원과 일하며 개선점을 보고하고, 신사업 손익 분석과 제안을 맡았습니다.</p>
+      <span class="career-role-tag">신사업기획 · 전략기획 과장</span>
+      <p class="career-detail">벤츠 교육을 수강한 뒤, 교육 내용을 바탕으로 Mercedes me Adapter의 고객 안내·설치·앱 연결·후속 안내 절차를 정리하고 직원 교육을 진행했습니다. 6개 딜러사·9개 서비스센터 확산에 기여했고, 대구 서비스센터에 한 달 상주하며 개선점을 보고했습니다. 재무팀 매출 데이터를 가공해 팀별·프로젝트별 증감 보고서(팀 작성)와 KPI 설정, 신사업 손익 분석과 제안도 맡았습니다.</p>
     </div>
     <div class="career-item fade-up">
       <div class="career-period">2015.05 — 2018.09</div>
       <div class="career-company">롯데피에스넷</div>
-      <span class="career-role-tag">신사업개발팀 대리</span>
-      <p class="career-detail">부산은행 NFC 출금을 카카오뱅크·카카오페이 ATM 출금 제휴로 확장했습니다. OK캐쉬백·L포인트 ATM 포인트 충전과 서비스 흐름·화면·정산·VOC를 담당했습니다.</p>
+      <span class="career-role-tag">신사업기획 · 신사업 개발팀 대리 → 과장</span>
+      <p class="career-detail">부산은행·하렉스인포텍과 NFC 기반 모바일 ATM 출금을 기획·출시하고, 카카오뱅크 스마트 출금(2017.11)·카카오페이 ATM 출금(2018.01)으로 확장했습니다. 카카오뱅크 스마트 출금은 출시 첫해 250만 건 이상 이용되었습니다(서비스 이용 실적이며 개인 단독 성과는 아닙니다). 수수료·감가상각을 반영한 건당 손익과 KPI 시뮬레이션, OK캐쉬백 ATM 포인트 충전의 L포인트 확장, 서비스 흐름·화면·정산·VOC를 담당했습니다.</p>
     </div>
     <div class="career-item fade-up">
-      <div class="career-period">2009~2015년 중 주요 경력</div>
-      <div class="career-company">초기 경력</div>
-      <span class="career-role-tag">BI분석 · 게임기획</span>
-      <p class="career-detail">SK텔레콤·SK플래닛에서 T store BI 분석·고객지원 운영을 맡아 고객만족도 89%→95% 개선에 기여했습니다. 제이투제이랩 게임 운영·분석과 넷마블 서비스 품질관리를 수행했습니다.</p>
+      <div class="career-period">2014.08 — 2015.05</div>
+      <div class="career-company">제이투제이랩</div>
+      <span class="career-role-tag">게임기획 · 운영 기획팀 팀장</span>
+      <p class="career-detail">게임 운영·분석을 맡았습니다.</p>
+    </div>
+    <div class="career-item fade-up">
+      <div class="career-period">2011.10 — 2012.07</div>
+      <div class="career-company">에스케이플래닛</div>
+      <span class="career-role-tag">기획 · T store 사업팀 사원</span>
+      <p class="career-detail">T store BI 분석·고객지원 운영을 맡았습니다. SK텔레콤에서 이어 온 업무로, 고객만족도 89%에서 95%로 개선되는 데 기여했습니다.</p>
+    </div>
+    <div class="career-item fade-up">
+      <div class="career-period">2010.07 — 2011.09</div>
+      <div class="career-company">SK텔레콤</div>
+      <span class="career-role-tag">기획 · T store 사업팀 사원</span>
+      <p class="career-detail">T store BI 분석·고객지원 운영을 맡았습니다.</p>
+    </div>
+    <div class="career-item fade-up">
+      <div class="career-period">2009.01 — 2010.01</div>
+      <div class="career-company">CJ E&amp;M Games (넷마블)</div>
+      <span class="career-role-tag">서비스기획 · 서비스 운영팀 사원</span>
+      <p class="career-detail">서비스 품질관리를 수행했습니다.</p>
     </div>
   </div>
 </section>
 
 <section id="learning" class="framework">
-  <div class="section-header"><h2 class="section-title">최근 작업과 학습</h2></div>
-  <p class="framework-desc">개인 AI 서비스 프로젝트 · 2026.04 — 현재<br>Publace의 서비스 기획·구현·배포와 공공데이터 정기 갱신을 직접 수행하고 있습니다. 개인 프로젝트는 회사 재직 경력과 별도로 소개합니다.</p>
-  <div class="principle"><h4>n8n 업무자동화 학습 · 2026.09 — 현재</h4><p>유튜브 쇼츠 제작, 마케팅 소재 생성과 게시 흐름을 배우고 있습니다. 기존의 제안·서비스·운영 경험에 자동화를 더해, 반복 처리와 사람의 검토가 필요한 단계를 구분하는 기획에 적용하려 합니다.</p></div>
+  <div class="section-header fade-up"><h2 class="section-title">최근 작업과 학습</h2></div>
+  <p class="framework-desc fade-up">회사 재직 경력과 별도로, 2026년부터 자동화와 웹 서비스를 직접 만들어 운영하거나 배우며 진행한 작업입니다.</p>
+  <div class="learning-list fade-up">
+    <div class="learning-item">
+      <h4>Publace · 2026.04 — 현재</h4>
+      <p>공공시설 지도 서비스의 기획·구현·배포와 공공 API 정기 갱신을 직접 하고 있습니다. 운영하면서 지오코딩 누락과 중복·분류 오류를 고쳤고, 스케줄 실행이 연속으로 실패한 장애도 원인을 찾아 수정했습니다. <a href="https://publace.site" target="_blank" rel="noopener noreferrer">publace.site</a></p>
+    </div>
+    <div class="learning-item">
+      <h4>pepstocks</h4>
+      <p>FRED·공공데이터포털 API로 시장 데이터를 수집하고 Gemini로 뉴스를 요약하는 Python 파이프라인이 매일 아침 자동으로 갱신됩니다. pytest로 단계별 결과를 검증합니다. <a href="https://pepstocks.com" target="_blank" rel="noopener noreferrer">pepstocks.com</a></p>
+    </div>
+    <div class="learning-item">
+      <h4>업계 뉴스 브리핑 · Google Apps Script + Gemini</h4>
+      <p>2026. 11. 25 실제 시트에서 실행해 브리핑 메일을 받았습니다. 새 기사 307건을 수집하고, 후보 150건 중 24건을 사용한 메일(항목 5건)을 받았으며, 시트에는 SENT 24건·SKIPPED 126건이 기록되었습니다.</p>
+    </div>
+    <div class="learning-item">
+      <h4>n8n 뉴스 요약 뉴스레터 · 2026</h4>
+      <p>n8n을 배우면서 만든 프로젝트입니다. 셀프호스팅 n8n(Docker)에서 연합뉴스 RSS를 읽어 Gemini로 요약한 뒤 Gmail로 보내는 워크플로를 만들어 보았습니다.</p>
+    </div>
+  </div>
 </section>
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="section-header fade-up" style="justify-content: center; margin-bottom: 0;">
     <h2 class="section-title" style="font-size: clamp(2rem, 5vw, 3.5rem);">함께 일해요</h2>
   </div>
-  <p class="contact-sub fade-up">신사업·서비스 기획, AX·AI 업무자동화 기획<br>사업 검토부터 서비스 도입과 현장 운영까지 맡겠습니다.</p>
+  <p class="contact-sub fade-up">신사업·서비스 기획, AX·AI 업무자동화<br>제안·제휴부터 자동화 도구를 직접 만든 경험을 소개합니다.</p>
   <div class="contact-links fade-up">
     <a href="mailto:chaejenn@gmail.com" class="contact-link">✉ chaejenn@gmail.com</a>
     <a href="https://www.linkedin.com/in/chae00123/" target="_blank" rel="noopener noreferrer" class="contact-link">↗ LinkedIn</a>
@@ -1094,6 +1298,15 @@ document.querySelectorAll('.steps-grid, .work-secondary, .hero-stats').forEach(g
     child.style.transitionDelay = (i * 0.08) + 's';
   });
 });
+</script>
+<script>
+(function(){
+  var box = document.getElementById('nav-menu');
+  if (!box) return;
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.addEventListener('click', function(){ box.checked = false; });
+  });
+})();
 </script>
 </body>
 </html>
