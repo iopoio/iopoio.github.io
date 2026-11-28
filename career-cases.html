@@ -66,10 +66,10 @@
 <div class="flow">공공·경제 데이터 API 수집 → Gemini 뉴스 요약 → 종목 카드 생성 → 자동 갱신</div>
 <p><a href="https://pepstocks.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">pepstocks.com에서 보기 →</a></p></section>
 
-<section class="case-section" id="apps-script"><div class="case-section-label">개인 프로젝트 · 2026</div><h2>업계 뉴스 브리핑 — Google Apps Script + Gemini</h2>
-<p>여러 매체의 업계 뉴스를 매일 확인하는 반복 업무를, 수집·저장·발송은 코드가 정한 순서로 처리하고 Gemini는 선별과 요약만 맡는 구조로 설계했습니다.</p>
-<div class="flow">08:00 트리거 → RSS 수집 → 중복 제거 → Gemini 선별·요약 → 링크 검증 → HTML 메일 발송</div>
-<p>시트의 채널 탭에 등록한 RSS 4개(연합뉴스 전체·경제, AI타임스, 식품저널)를 모아 기사 탭에 누적합니다. 링크를 정규화하고 제목 유사도로 중복을 제거한 뒤, Gemini가 키워드 기준으로 기사를 고르고 요약해 JSON으로 응답합니다. 수집 목록에 없는 링크는 코드가 걸러 내고, 메일 HTML은 원문 링크와 함께 코드가 생성·발송합니다. 사용한 기사는 SENT, 나머지는 SKIPPED로 표시됩니다. 실행이 실패하면 로그 탭 기록과 알림 메일을 보냅니다.</p>
+<section class="case-section" id="apps-script"><div class="case-section-label">개인 프로젝트 · 2026</div><h2>업계 뉴스 브리핑 — Google Apps Script + AI</h2>
+<p>여러 매체의 업계 뉴스를 매일 확인하는 반복 업무를, 수집·저장·발송은 코드가 정한 순서로 처리하고 AI는 선별과 요약만 맡는 구조로 설계했습니다.</p>
+<div class="flow">08:00 트리거 → RSS 수집 → 중복 제거 → AI 선별·요약 → 링크 검증 → HTML 메일 발송</div>
+<p>시트의 채널 탭에 등록한 RSS 4개(연합뉴스 전체·경제, AI타임스, 식품저널)를 모아 기사 탭에 누적합니다. 링크를 정규화하고 제목 유사도로 중복을 제거한 뒤, AI가 키워드 기준으로 기사를 고르고 요약해 JSON으로 응답합니다. 수집 목록에 없는 링크는 코드가 걸러 내고, 메일 HTML은 원문 링크와 함께 코드가 생성·발송합니다. 사용한 기사는 SENT, 나머지는 SKIPPED로 표시됩니다. 실행이 실패하면 로그 탭 기록과 알림 메일을 보냅니다.</p>
 <p>2026. 11. 25 실제 시트에서 실행해 브리핑 메일을 받았습니다. 새 기사 307건을 수집하고, 후보 150건 중 24건을 사용한 메일(항목 5건)을 받았으며, 시트에는 SENT 24건·SKIPPED 126건이 기록되었습니다. 이 실행은 수동 실행이었고, 매일 08:00(KST) 트리거는 같은 날 오후에 설치했습니다.</p>
 <div class="case-shots">
   <figure class="case-shot"><img src="assets/apps-script-sheet.png" alt="뉴스 브리핑 시트 실행 결과 화면"><figcaption>실행 결과 · 기사 탭. 주소 등 개인정보는 가렸습니다.</figcaption></figure>
