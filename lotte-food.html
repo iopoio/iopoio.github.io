@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>document.documentElement.classList.add('js')</script>
   <head>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X54MWFWBCG"></script>
@@ -15,8 +16,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>롯데푸드 홈페이지 리뉴얼 — 채영화</title>
+<meta name="description" content="RFP 분석부터 전략 수립, 제안서 제작, 화면 시안까지 혼자 진행하여 경쟁 입찰에서 수주를 달성한 프로젝트.">
+<link rel="canonical" href="https://iopoio.github.io/lotte-food.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://iopoio.github.io/lotte-food.html">
+<meta property="og:title" content="롯데푸드 홈페이지 리뉴얼 — 채영화">
+<meta property="og:description" content="RFP 분석부터 전략 수립, 제안서 제작, 화면 시안까지 혼자 진행하여 경쟁 입찰에서 수주를 달성한 프로젝트.">
+<meta property="og:image" content="https://iopoio.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
 :root {
@@ -25,7 +38,7 @@
   --ink-muted: #6B6760;
   --accent: #2D5A3D;
   --accent-light: #E8F0EA;
-  --warm: #C4622D;
+  --warm: #A64A1E;
   --border: #D9D4CA;
   --card: #FDFBF8;
 }
@@ -89,7 +102,7 @@ nav {
 
 .case-eyebrow {
   font-family: 'DM Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
@@ -136,7 +149,7 @@ nav {
 
 .meta-label {
   font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -168,7 +181,7 @@ nav {
 
 .case-section-label {
   font-family: 'DM Mono', monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
@@ -261,7 +274,7 @@ nav {
 .approach-step-num {
   padding: 1.5rem;
   font-family: 'DM Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--accent);
   letter-spacing: 0.1em;
   border-right: 1px solid var(--border);
@@ -308,7 +321,7 @@ nav {
 
 .image-slot .slot-label {
   font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--border);
@@ -443,7 +456,7 @@ nav {
 
 .case-nav-dir {
   font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -456,12 +469,12 @@ nav {
 }
 
 /* FADE */
-.fade-up {
+.js .fade-up {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.fade-up.visible { opacity: 1; transform: translateY(0); }
+.js .fade-up.visible { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 900px) {
   nav { padding: 1rem 1.5rem; }
@@ -518,6 +531,10 @@ img, svg { max-width: 100%; height: auto; }
   .ia-grid-scroll > div { min-width: 640px; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .fade-up { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -699,7 +716,7 @@ img, svg { max-width: 100%; height: auto; }
 
     <!-- IA 구조도 -->
     <div style="margin-top:2rem; background:var(--card); border:1.5px solid var(--border); padding:2.5rem 2rem;">
-      <p style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:1.8rem;">홈페이지 IA 구조 — 기능정의서 기반</p>
+      <p style="font-family:'DM Mono',monospace; font-size: 0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:1.8rem;">홈페이지 IA 구조 — 기능정의서 기반</p>
       <div class="ia-grid-scroll"><div style="display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--border); min-width:640px;">
         <!-- Headers -->
         <div style="background:var(--ink); color:var(--bg); padding:0.7rem 0.5rem; text-align:center; font-size:0.72rem; font-weight:600;">COMPANY</div>
@@ -733,7 +750,7 @@ img, svg { max-width: 100%; height: auto; }
 
     <!-- 요구사항 명세 샘플 -->
     <div style="margin-top:2rem;">
-      <p style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:1.2rem;">요구사항명세서 샘플 — LF-RQ 시리즈</p>
+      <p style="font-family:'DM Mono',monospace; font-size: 0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:1.2rem;">요구사항명세서 샘플 — LF-RQ 시리즈</p>
       <div class="table-scroll"><table class="benchmark-table">
         <thead>
           <tr>
@@ -782,7 +799,7 @@ img, svg { max-width: 100%; height: auto; }
     <div style="margin-top:2rem;">
       <div style="border: 1.5px solid var(--border);">
         <div style="padding:0.8rem 1.2rem; background:var(--card); border-bottom:1px solid var(--border);">
-          <span style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent);">추진 일정 — WBS 기반 M~M+4 간트 차트</span>
+          <span style="font-family:'DM Mono',monospace; font-size: 0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent);">추진 일정 — WBS 기반 M~M+4 간트 차트</span>
         </div>
         <img src="gantt.png" alt="롯데푸드 홈페이지 구축 추진 일정 간트차트" style="width:100%; display:block;">
       </div>
@@ -826,10 +843,10 @@ img, svg { max-width: 100%; height: auto; }
 
 <!-- DISCLAIMER -->
 <div style="padding: 1.5rem 4rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-  <p style="font-size: 0.7rem; color: var(--border); line-height: 1.6;">
+  <p style="font-size: 0.75rem; color: var(--border); line-height: 1.6;">
     * 공개 가능한 범위에서 개인 기여와 작업 과정을 요약했습니다. 개인정보와 금액 등 민감 정보는 포함하지 않았습니다.
   </p>
-  <a href="mailto:chaejenn@gmail.com" style="font-size:0.7rem; color:var(--border); text-decoration:none; white-space:nowrap;">chaejenn@gmail.com</a>
+  <a href="mailto:chaejenn@gmail.com" style="font-size: 0.75rem; color:var(--border); text-decoration:none; white-space:nowrap;">chaejenn@gmail.com</a>
 </div>
 
 <!-- BOTTOM NAV -->

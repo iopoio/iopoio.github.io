@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>document.documentElement.classList.add('js')</script>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X54MWFWBCG"></script>
 <script>
@@ -14,8 +15,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="pofol-verify" content="pofol-verify-ccee246565495250">
 <title>채영화 — 신사업·서비스 기획 13년차</title>
+<meta name="description" content="신사업·서비스 기획 13년차. 제안·수주, 금융 제휴, 현장 도입 경험과 직접 만든 업무 자동화 사례를 소개합니다.">
+<link rel="canonical" href="https://iopoio.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://iopoio.github.io/">
+<meta property="og:title" content="채영화 — 신사업·서비스 기획 13년차">
+<meta property="og:description" content="신사업·서비스 기획 13년차. 제안·수주, 금융 제휴, 현장 도입 경험과 직접 만든 업무 자동화 사례를 소개합니다.">
+<meta property="og:image" content="https://iopoio.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
 :root {
@@ -24,7 +37,7 @@
   --ink-muted: #6B6760;
   --accent: #2D5A3D;
   --accent-light: #E8F0EA;
-  --warm: #C4622D;
+  --warm: #A64A1E;
   --border: #D9D4CA;
   --card: #FDFBF8;
 }
@@ -147,7 +160,6 @@ nav {
 }
 
 .hero-name em {
-  font-style: italic;
   color: var(--accent);
 }
 
@@ -157,7 +169,6 @@ nav {
   font-weight: 600;
   color: var(--ink-muted);
   margin-bottom: 2rem;
-  font-style: italic;
 }
 
 .hero-philosophy {
@@ -265,7 +276,7 @@ section {
 
 .section-num {
   font-family: 'DM Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--accent);
   letter-spacing: 0.15em;
 }
@@ -316,7 +327,6 @@ section {
   font-family: 'Pretendard', sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
-  font-style: italic;
   color: #8BAD95;
   line-height: 1.5;
   margin-bottom: 1.5rem;
@@ -337,7 +347,7 @@ section {
 
 .skill-group h4 {
   font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #8BAD95;
@@ -382,7 +392,7 @@ section {
 
 .step-num {
   font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   color: var(--accent);
   margin-bottom: 1rem;
@@ -465,7 +475,7 @@ section {
 .work-tag {
   display: inline-block;
   font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 0.3rem 0.7rem;
@@ -519,7 +529,7 @@ section {
   background: var(--ink);
   color: var(--bg);
   font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
 }
 
@@ -584,7 +594,7 @@ section {
 
 .career-period {
   font-family: 'DM Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--ink-muted);
   margin-bottom: 0.4rem;
@@ -663,12 +673,12 @@ section {
 }
 
 /* ── ANIMATIONS ── */
-.fade-up {
+.js .fade-up {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
-.fade-up.visible {
+.js .fade-up.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -774,7 +784,12 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outlin
   .framework-diagram svg { min-width: 680px; width: 680px; height: auto; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .fade-up { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"채영화","jobTitle":"신사업·서비스 기획","url":"https://iopoio.github.io/"}</script>
 </head>
 <body>
 

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>document.documentElement.classList.add('js')</script>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X54MWFWBCG"></script>
 <script>
@@ -13,8 +14,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>쏘스뮤직 · 르세라핌 홈페이지 — 채영화</title>
+<meta name="description" content="HYBE 산하 레이블 쏘스뮤직의 공식 홈페이지 제작과, 신인 그룹 르세라핌(LE SSERAFIM) 데뷔에 맞춘 런칭 페이지를 동시에 기획한 프로젝트.">
+<link rel="canonical" href="https://iopoio.github.io/source-music.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://iopoio.github.io/source-music.html">
+<meta property="og:title" content="쏘스뮤직 · 르세라핌 홈페이지 — 채영화">
+<meta property="og:description" content="HYBE 산하 레이블 쏘스뮤직의 공식 홈페이지 제작과, 신인 그룹 르세라핌(LE SSERAFIM) 데뷔에 맞춘 런칭 페이지를 동시에 기획한 프로젝트.">
+<meta property="og:image" content="https://iopoio.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
 :root {
@@ -23,7 +36,7 @@
   --ink-muted: #6B6760;
   --accent: #2D5A3D;
   --accent-light: #E8F0EA;
-  --warm: #C4622D;
+  --warm: #A64A1E;
   --border: #D9D4CA;
   --card: #FDFBF8;
 }
@@ -85,7 +98,7 @@ nav {
 
 .case-eyebrow {
   font-family: 'DM Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
@@ -132,7 +145,7 @@ nav {
 
 .meta-label {
   font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -163,7 +176,7 @@ nav {
 
 .case-section-label {
   font-family: 'DM Mono', monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
@@ -254,7 +267,7 @@ nav {
 .approach-step-num {
   padding: 1.5rem;
   font-family: 'DM Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--accent);
   letter-spacing: 0.1em;
   border-right: 1px solid var(--border);
@@ -357,7 +370,7 @@ nav {
 
 .case-nav-dir {
   font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -369,12 +382,12 @@ nav {
   color: var(--ink);
 }
 
-.fade-up {
+.js .fade-up {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.fade-up.visible { opacity: 1; transform: translateY(0); }
+.js .fade-up.visible { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 900px) {
   nav { padding: 1rem 1.5rem; }
@@ -430,6 +443,10 @@ img, svg { max-width: 100%; height: auto; }
   .ia-grid-scroll > div { min-width: 640px; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .fade-up { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -478,7 +495,7 @@ img, svg { max-width: 100%; height: auto; }
 <div class="case-content">
 
   <div class="fade-up" style="margin-bottom:4rem; border:1.5px solid var(--border);">
-    <div style="padding:0.8rem 1.2rem; background:var(--card); border-bottom:1px solid var(--border); font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent);">현재 라이브 홈페이지</div>
+    <div style="padding:0.8rem 1.2rem; background:var(--card); border-bottom:1px solid var(--border); font-family:'DM Mono',monospace; font-size: 0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent);">현재 라이브 홈페이지</div>
     <img src="assets/sourcemusic-live.png" alt="쏘스뮤직 홈페이지 실제 라이브 화면" style="width:100%; display:block;">
   </div>
 
@@ -579,10 +596,10 @@ img, svg { max-width: 100%; height: auto; }
 </div>
 
 <div style="padding: 1.5rem 4rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-  <p style="font-size: 0.7rem; color: var(--border); line-height: 1.6;">
+  <p style="font-size: 0.75rem; color: var(--border); line-height: 1.6;">
     * 본 자료는 포트폴리오 목적으로 개인 기여 범위와 작업 프로세스만을 요약해 공개했습니다. 클라이언트사(HYBE)의 내부 기획 문서·화면 사양·계약 정보는 포함하지 않았습니다.
   </p>
-  <a href="mailto:chaejenn@gmail.com" style="font-size:0.7rem; color:var(--border); text-decoration:none; white-space:nowrap;">chaejenn@gmail.com</a>
+  <a href="mailto:chaejenn@gmail.com" style="font-size: 0.75rem; color:var(--border); text-decoration:none; white-space:nowrap;">chaejenn@gmail.com</a>
 </div>
 
 <div class="case-nav">
