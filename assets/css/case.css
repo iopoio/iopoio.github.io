@@ -98,10 +98,12 @@ body>nav{display:none}
 .ia-grid-scroll [style*="background:var(--ink)"]{background:transparent !important;color:var(--muted) !important;font-size:13px !important;border-bottom:1px solid var(--line)}
 
 figure{margin:0}
+.case-media{width:100%;max-width:1280px;margin-left:auto;margin-right:auto}
 .case-shots{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:28px 0}
-.case-shot{margin:28px 0;background:transparent;border:none;padding:0;max-width:880px}
-.case-shots .case-shot{margin:0;max-width:none}
-.case-shot img,figure img{width:100%;display:block;border:1px solid var(--line)}
+.case-shot{margin:28px auto;background:transparent;border:none;padding:0;max-width:880px;width:100%}
+.case-shots .case-shot{margin:0 auto;max-width:1280px}
+.case-shot img,figure img,.case-media img{width:100%;max-width:100%;height:auto;display:block}
+.case-shot img,figure img{border:1px solid var(--line)}
 .case-shot figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .image-slot{background:transparent;border:1px solid var(--line);border-style:solid;padding:0;margin-top:20px;min-height:0}
 .image-slot .slot-label{font-family:var(--serif);font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--muted)}

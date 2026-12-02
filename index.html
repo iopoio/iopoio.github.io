@@ -86,7 +86,7 @@ section{scroll-margin-top:var(--bar)}
 .how p{color:var(--muted);font-size:16px}
 
 /* flow (signature) */
-.flow-wrap{background:var(--dark);color:var(--on-dark);border-radius:4px;padding:56px 56px 44px;margin-bottom:120px}
+.flow-wrap{background:var(--dark);color:var(--on-dark);border-radius:4px;padding:56px 56px 44px;width:100%;max-width:1280px;margin:0 auto 120px}
 .flow-cap{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:44px}
 .flow-cap h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,52px);line-height:1.05;letter-spacing:-.01em}
 .flow-cap p{font-size:14px;color:var(--on-dark-2);max-width:26em;text-align:right}
@@ -153,6 +153,7 @@ section{scroll-margin-top:var(--bar)}
 /* closing */
 .close{background:var(--dark);color:var(--on-dark);padding:calc(var(--bar) + 110px) 64px calc(var(--bar) + 48px)}
 .close h2{font-family:var(--serif);font-weight:400;font-size:clamp(84px,12vw,190px);line-height:.88;letter-spacing:-.035em}
+.m .close h2 .line:last-of-type{padding-bottom:.22em}
 .close p{font-size:clamp(19px,1.6vw,24px);max-width:30em;margin:40px 0 72px;color:var(--on-dark)}
 .close .row{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line-d);padding-top:22px;font-size:15px;color:var(--on-dark-2)}
 .close a.mail{font-family:var(--serif);font-size:clamp(28px,3vw,44px);color:var(--on-dark);text-decoration:none;border-bottom:1px solid var(--on-dark-2)}
@@ -215,14 +216,14 @@ section{scroll-margin-top:var(--bar)}
   </div>
 
   <div class="how">
-    <div><h3>규칙 기반으로 안정적으로</h3><p>수집·기록·알림·발송처럼 정해진 단계는 Make·Zapier·n8n·코드로 처리합니다. 코드로 만들 때는 실행 기록·중복 방지·실패 알림을 함께 넣습니다.</p></div>
-    <div><h3>AI는 필요한 단계에만</h3><p>요약·선별처럼 판단이 필요한 단계에만 AI를 쓰고, 결과는 JSON으로 받아 코드가 검증합니다. 답변·검토처럼 사람이 판단할 단계는 담당자에게 남깁니다.</p></div>
+    <div><h3>정해진 일은 코드로</h3><p>수집·기록·알림·발송처럼 정해진 일은 Make·Zapier·n8n·코드로 처리합니다. 코드로 만들 때는 실행 기록·중복 방지·실패 알림을 함께 넣습니다.</p></div>
+    <div><h3>AI는 선별과 요약만</h3><p>기사 선별이나 요약처럼 읽고 고르는 일에만 AI를 씁니다. AI가 낸 결과는 코드가 형식을 한 번 더 확인합니다. 답장을 보내거나 신청을 검토하는 일은 담당자가 직접 합니다.</p></div>
   </div>
 
   <div class="flow-wrap" id="flow">
     <div class="flow-cap">
       <h3>업계 뉴스 브리핑 —<br>Google Apps Script + AI</h3>
-      <p>2026. 11. 25 실제 시트에서 실행해 브리핑 메일을 받았습니다.</p>
+      <p>2026년 11월 25일부터 실제 시트와 연결해 매일 아침 브리핑 메일을 받고 있습니다. 아래 숫자는 그날 첫 실행 결과입니다.</p>
     </div>
     <ol class="flow">
       <li><div class="t">01</div><div class="s">08:00 트리거</div><div class="d">중복 실행 잠금</div></li>
@@ -232,12 +233,12 @@ section{scroll-margin-top:var(--bar)}
       <li><div class="t">05</div><div class="s">링크 검증</div><div class="d">목록 외 링크 제거</div></li>
       <li class="out"><div class="t">06</div><div class="s">메일 발송</div><div class="d">SENT / SKIPPED 기록</div></li>
     </ol>
-    <div class="counts" aria-label="새 기사 307건 수집, 후보 150건, 메일에 사용 24건">
+    <div class="counts" aria-label="첫 실행 기준 새 기사 307건 수집, 후보 150건, 메일에 사용 24건">
       <div><b data-to="307">307</b><span>새 기사 수집</span></div>
       <div><b data-to="150">150</b><span>후보</span></div>
       <div><b data-to="24">24</b><span>메일에 사용 · SENT</span></div>
     </div>
-    <p class="flow-note">시트에는 SENT 24건·SKIPPED 126건이 기록되었습니다.</p>
+    <p class="flow-note">첫 실행 시트에는 SENT 24건·SKIPPED 126건이 기록되었습니다.</p>
   </div>
 
   <div class="cases">
@@ -249,7 +250,7 @@ section{scroll-margin-top:var(--bar)}
       <div><p>공공시설 정보와 시장 데이터는 여러 기관·API에 흩어져 있고 계속 바뀝니다. 수집부터 데이터 생성, 사이트 반영까지 정기 스케줄로 자동 갱신되도록 만들었습니다.</p><p class="tools">publace.site · pepstocks.com</p><span class="go">자세히 보기</span></div></a>
     <a class="case" href="career-cases.html#apps-script"><span class="no">03</span>
       <div><h3>업계 뉴스 브리핑</h3><p class="meta">개인 프로젝트 · 2026 · Google Apps Script + AI</p></div>
-      <div><p>새 기사 307건을 수집하고, 후보 150건 중 24건을 사용한 메일(항목 5건)을 받았습니다.</p><p class="tools">Google Apps Script · Google Sheets · AI API · RSS/Atom · MailApp</p><span class="go">자세히 보기</span></div></a>
+      <div><p>2026년 11월 25일부터 매일 아침 브리핑 메일을 받고 있습니다. 첫 실행에서는 새 기사 307건을 모아 후보 150건 중 24건을 쓴 메일(항목 5건)을 받았습니다.</p><p class="tools">Google Apps Script · Google Sheets · AI API · RSS/Atom · MailApp</p><span class="go">자세히 보기</span></div></a>
     <a class="case" href="career-cases.html#n8n"><span class="no">04</span>
       <div><h3>n8n 뉴스 요약 뉴스레터</h3><p class="meta">학습 프로젝트 · 2026 · n8n · Docker · RSS · Gemini · Gmail</p><p class="meta">패스트캠퍼스 「누구나 도전! Cursor AI로 완성하는 실전 프로젝트」 수료 · 2026.09 — 10 · n8n 워크플로·API·Webhook·MCP·RAG 31강</p></div>
       <div><p>n8n을 직접 설치(셀프호스팅, Docker)해 배우면서 만든 프로젝트입니다. 매일 오전 8시 스케줄로 연합뉴스 RSS를 읽고, Gemini(AI Agent 노드)로 기사를 묶어 요약한 HTML 브리핑을 Gmail로 보내도록 구성했습니다.</p><p class="tools">Schedule 08:00 → RSS(연합뉴스) → Gemini 요약 → Gmail HTML 발송</p><span class="go">자세히 보기</span></div></a>
@@ -297,38 +298,38 @@ section{scroll-margin-top:var(--bar)}
         <p class="res">250만 건+</p><p class="note">카카오뱅크 스마트 출금 첫해 누적 이용 실적이며 개인의 단독 성과로 구분하지 않습니다.</p></div></div>
     <div class="past-row"><span class="no">03</span>
       <div><h3><a href="paycense.html">Paysense — 사용량 기반 SW 이용 플랫폼</a></h3><p class="meta">넥스트컬쳐 · 2021.05 — 2021.12 · 대표와 2인 초기 사업 추진</p></div>
-      <div><ol class="steps"><li>시장 조사</li><li>시스템 로직 설계</li><li>빅테크 사전 검증</li><li>홈페이지·운영 셋팅</li><li>오픈</li></ol>
-        <p>Adobe 본사와 판매 조건을 협의하고 Microsoft 라이선스 정책을 확인해 한국 총판 1곳과 판매 구조를 합의했습니다. 파트너·플랫폼·고객 3단 라이선스 판매 모델을 설계하고 Shopify로 홈페이지를 만들어 오픈했습니다.</p>
-        <p class="res">오픈 후 피봇</p><p class="note">오픈 직후 사업 방향을 피봇해 매출·이용 성과를 평가할 기간은 짧았습니다.</p></div></div>
+      <div><ol class="steps"><li>시장 조사</li><li>시스템 로직 설계</li><li>빅테크 사전 검증</li><li>홈페이지·운영 셋팅</li><li>프로토타입 테스트</li></ol>
+        <p>Adobe 본사와 판매 조건을 협의하고 Microsoft 라이선스 정책을 확인해 한국 총판 1곳과 판매 구조를 합의했습니다. 파트너·플랫폼·고객 3단 라이선스 판매 모델을 설계하고 Shopify로 홈페이지를 만들어 테스트 운영했습니다.</p>
+        <p class="res">프로토타입 테스트 중 피봇</p><p class="note">프로토타입 테스트 중 사업 방향을 피봇했습니다.</p></div></div>
   </div>
 
   <div class="more-cases">
     <h3 class="more-h">More cases</h3>
     <ul>
       <li><a href="lotte-atm.html"><span class="k">UI 개편</span><span class="t">롯데 ATM 화면 개편</span><span class="c">롯데피에스넷</span></a></li>
-      <li><a href="newjeans-ditto.html"><span class="k">UI/UX 기획</span><span class="t">NewJeans – ditto 홈페이지</span><span class="c">Theethru × HYBE Ador</span></a></li>
-      <li><a href="bts-proof.html"><span class="k">프로젝트 관리</span><span class="t">BTS – PROOF 홈페이지</span><span class="c">Theethru × HYBE Bighit</span></a></li>
+      <li><a href="newjeans-ditto.html"><span class="k">웹 기획 · 프로젝트 관리</span><span class="t">NewJeans – ditto 홈페이지</span><span class="c">Theethru × HYBE Ador</span></a></li>
+      <li><a href="bts-proof.html"><span class="k">웹 기획 · 프로젝트 관리</span><span class="t">BTS – PROOF 홈페이지</span><span class="c">Theethru × HYBE Bighit</span></a></li>
       <li><a href="source-music.html"><span class="k">웹 기획</span><span class="t">쏘스뮤직 · 르세라핌 홈페이지</span><span class="c">Theethru × HYBE 쏘스뮤직</span></a></li>
       <li><a href="gas-ami.html"><span class="k">신사업 기획</span><span class="t">가스 AMI 시스템 기획</span><span class="c">Nextculture × Konaia</span></a></li>
       <li><a href="safety-master.html"><span class="k">모바일 앱 기획</span><span class="t">안전명장 모바일 앱</span><span class="c">Theethru × 안전명장</span></a></li>
-      <li><a href="traver.html"><span class="k">내부 신사업 · 사이드</span><span class="t">TRAVER 여행자 매칭 앱</span><span class="c">Theethru × 내부 신사업</span></a></li>
+      <li><a href="traver.html"><span class="k">사이드 프로젝트</span><span class="t">TRAVER 여행자 매칭 앱</span><span class="c">사이드 프로젝트</span></a></li>
     </ul>
   </div>
 
   <ul class="career">
     <li><span class="co">블랙에이트 · 한국블록체인기업진흥협회</span><span class="yr">2023.07 ~ 10<br>2024.03 ~ 04 프리랜서</span><span class="do">Make·Zapier 웹훅 자동화 — 문의·신청 접수 기록, Slack·메일·문자 발송</span></li>
-    <li><span class="co">시스루</span><span class="yr">2022.01 ~ 2023.05</span><span class="do">신규 서비스 초기 멤버, 고객사 웹/앱 기획(빅히트 뮤직, 쏘스뮤직, 어도어 등)</span></li>
-    <li><span class="co">넥스트컬쳐</span><span class="yr">2021.04 ~ 2021.12</span><span class="do">신규 사업·e커머스 플랫폼 기획, 신사업 '페이센스' 기획부터 런칭까지 주도</span></li>
+    <li><span class="co">시스루</span><span class="yr">2022.01 ~ 2023.05</span><span class="do">사이드 프로젝트 멤버로 참여하다 시스루로 합류, 고객사 웹/앱 기획(빅히트 뮤직, 쏘스뮤직, 어도어 등)</span></li>
+    <li><span class="co">넥스트컬쳐</span><span class="yr">2021.04 ~ 2021.12</span><span class="do">신규 사업·e커머스 플랫폼 기획, 신사업 '페이센스' 기획</span></li>
     <li><span class="co">글로벌모터서비스</span><span class="yr">2018.10 ~ 2021.03</span><span class="do">RFP 분석·제안서 작성, 고객사 프로젝트 관리(메르세데스-벤츠, 아우디, BMW JAPAN 등), 신사업 기획·손익 분석</span></li>
     <li><span class="co">롯데피에스넷</span><span class="yr">2015.05 ~ 2018.09</span><span class="do">모바일 입출금(부산은행·카카오페이·카카오뱅크), 포인트·교통카드 충전, 모바일 상품권 서비스 개발·출시</span></li>
     <li><span class="co">SK텔레콤</span><span class="yr">2010 ~ 2012</span><span class="do">T store BI 분석·고객지원 운영</span></li>
-    <li><span class="co">넷마블</span><span class="yr">2009 ~ 2010</span><span class="do">서비스 품질관리</span></li>
+    <li><span class="co">넷마블</span><span class="yr">2009 ~ 2010</span><span class="do">운영기획, CS 품질관리</span></li>
   </ul>
 </section>
 
 <section class="close" aria-label="연락" data-bar="dark" data-name="Contact">
   <h2 class="split">Thank<br>you.</h2>
-  <p>반복되는 단계는 자동으로 돌게 해서, 담당자가 판단이 필요한 일에 집중할 수 있게 자동화를 만듭니다.</p>
+  <p>반복되는 기록·알림·발송은 자동으로 돌게 하고, 답장이나 검토는 담당자가 직접 합니다.</p>
   <div class="row"><a class="mail" href="mailto:chaejenn@gmail.com">chaejenn@gmail.com</a><a href="https://www.linkedin.com/in/chae00123/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </section>
 </main>
