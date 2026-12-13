@@ -262,7 +262,7 @@
   <header class="top">
     <p class="eyebrow">Web Bluetooth · 테스트</p>
     <h1>Halo Light<br>시계 밝기 컨트롤러</h1>
-    <p class="sub">기기 <code>Sunrise</code> · 서비스 <code>ae30</code> / 특성 <code>ae10</code><br>한 번에 한 줄, 시계 밝기 명령(0x75)만 보냅니다.</p>
+    <p class="sub">기기 <code>Sunrise</code> (MAC 4C:33:A7:0B:44:EB) · 서비스 <code>ae30</code> / 특성 <code>ae10</code><br>한 번에 한 줄, 시계 밝기 명령(0x75)만 보냅니다.</p>
   </header>
 
   <div class="notice">
@@ -568,11 +568,13 @@
   }
 
   function updateElapsed(){
-    if (!lastSendAt || !isConnected()){ return; }
+    if (!isConnected()) return;
+    if (connectStart){
+      kUptime.textContent = ((Date.now() - connectStart)/1000).toFixed(0) + "초 경과";
+    }
+    if (!lastSendAt) return;
     var sec = (performance.now() - lastSendAt) / 1000;
     stElapsed.textContent = sec.toFixed(1) + "초";
-    if (!lastSendWall) return;
-    kUptime.textContent = ((Date.now() - connectStart)/1000).toFixed(0) + "초 경과";
   }
 
   function startElapsedTimer(){
