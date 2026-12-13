@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>Halo Light — 시계 밝기 테스트 컨트롤러</title>
+<style>
+  :root{
+    --bg:#0b0d12;
+    --bg2:#12151d;
+    --card:#161a23;
+    --card2:#1d222d;
+    --line:#2a3040;
+    --text:#eef1f7;
+    --dim:#9aa3b5;
+    --dim2:#6b7488;
+    --amber:#ffb35c;
+    --amber2:#ff9440;
+    --green:#4ad295;
+    --red:#ff6b6b;
+    --blue:#6aa8ff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(255,179,92,.16) 0%, rgba(255,179,92,0) 60%),
+      radial-gradient(90% 50% at 100% 100%, rgba(106,168,255,.10) 0%, rgba(106,168,255,0) 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",Roboto,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    min-height:100vh;
+    padding:calc(env(safe-area-inset-top) + 18px) 14px calc(env(safe-area-inset-bottom) + 28px);
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  header.top{margin:0 4px 16px}
+  .eyebrow{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--amber);font-weight:700;margin:0 0 6px
+  }
+  h1{font-size:22px;line-height:1.25;margin:0 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:13px;margin:0}
+  .sub code{font-size:11.5px;color:var(--dim2)}
+
+  .card{
+    background:linear-gradient(180deg,var(--card) 0%,var(--card2) 100%);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    margin:12px 0;
+    box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 10px 30px -18px rgba(0,0,0,.9);
+  }
+  .card h2{
+    display:flex;align-items:center;gap:8px;
+    font-size:13px;letter-spacing:.02em;text-transform:uppercase;
+    color:var(--dim);margin:0 0 14px;font-weight:700
+  }
+  .card h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:20px;height:20px;border-radius:6px;background:rgba(255,179,92,.14);
+    color:var(--amber);font-size:11px;letter-spacing:0
+  }
+
+  .notice{
+    border:1px solid rgba(255,179,92,.34);
+    background:linear-gradient(180deg,rgba(255,179,92,.12),rgba(255,179,92,.05));
+    border-radius:14px;padding:13px 14px;margin:0 0 4px
+  }
+  .notice .t{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--amber);font-size:13.5px;margin-bottom:6px}
+  .notice ul{margin:0;padding-left:18px;color:#e8d9c6;font-size:13px}
+  .notice li{margin:3px 0}
+
+  /* connection */
+  .conn-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim)
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--dim2);flex:0 0 auto}
+  .pill.on{color:#d6ffe9;background:rgba(74,210,149,.12);border-color:rgba(74,210,149,.4)}
+  .pill.on .dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+  .pill.busy{color:#ffe6c6;background:rgba(255,179,92,.12);border-color:rgba(255,179,92,.4)}
+  .pill.busy .dot{background:var(--amber);animation:pulse 1s infinite}
+  .pill.off{color:#ffd9d9;background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.35)}
+  .pill.off .dot{background:var(--red)}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  .btn{
+    appearance:none;border:0;cursor:pointer;font-family:inherit;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 18px;border-radius:13px;font-size:15px;font-weight:700;
+    background:var(--card2);color:var(--text);border:1px solid var(--line);
+    transition:transform .06s ease, filter .15s ease, opacity .15s;
+    min-height:46px;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.primary{
+    background:linear-gradient(180deg,var(--amber) 0%,var(--amber2) 100%);
+    color:#241505;border:0;
+    box-shadow:0 8px 22px -10px rgba(255,148,64,.9)
+  }
+  .btn.ghost{background:transparent}
+  .btn.small{padding:8px 11px;min-height:36px;font-size:12.5px;border-radius:10px}
+  .btn.full{width:100%}
+  .btn.danger{color:#ffc9c9;border-color:rgba(255,107,107,.34)}
+
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:14px;font-size:13px}
+  .kv .k{color:var(--dim2)}
+  .kv .v{color:#dfe5f0;word-break:break-all}
+  .kv .v.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+
+  /* controls */
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+  .row:last-child{margin-bottom:0}
+  .label{font-size:14.5px;font-weight:600}
+  .hint{display:block;font-size:12px;color:var(--dim2);font-weight:400;margin-top:2px}
+
+  .switch{position:relative;width:52px;height:30px;flex:0 0 auto}
+  .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+  .track{
+    position:absolute;inset:0;border-radius:999px;background:#2b3242;
+    border:1px solid var(--line);transition:background .18s
+  }
+  .knob{
+    position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+    background:#8b93a7;transition:transform .18s, background .18s
+  }
+  .switch input:checked + .track{background:rgba(255,179,92,.35);border-color:rgba(255,179,92,.55)}
+  .switch input:checked + .track .knob{transform:translateX(22px);background:var(--amber)}
+  .switch input:focus-visible + .track{outline:2px solid var(--blue);outline-offset:2px}
+
+  .slider-block{margin-bottom:18px}
+  .slider-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+  .val{
+    font-variant-numeric:tabular-nums;font-weight:800;font-size:19px;color:var(--amber);
+    min-width:62px;text-align:right
+  }
+  .val small{font-size:12px;color:var(--dim2);font-weight:600;margin-left:2px}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:6px;border-radius:999px;
+    background:linear-gradient(90deg,var(--amber) 0%,var(--amber) var(--fill,50%), #2b3242 var(--fill,50%), #2b3242 100%)
+  }
+  input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:#2b3242}
+  input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:var(--amber)}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+    background:#fff;border:3px solid var(--amber2);margin-top:-10px;
+    box-shadow:0 3px 10px rgba(0,0,0,.6)
+  }
+  input[type=range]::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--amber2)
+  }
+  .quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+  .quick button{
+    appearance:none;font-family:inherit;cursor:pointer;
+    padding:9px 0;border-radius:9px;font-size:12px;font-weight:700;
+    background:rgba(255,255,255,.045);color:var(--dim);border:1px solid var(--line)
+  }
+  .quick button.on{background:rgba(255,179,92,.16);color:var(--amber);border-color:rgba(255,179,92,.5)}
+
+  .time-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:12px;color:var(--dim2);font-weight:600}
+  input[type=time]{
+    font-family:inherit;font-size:17px;font-weight:700;color:var(--text);
+    background:#10141c;border:1px solid var(--line);border-radius:11px;
+    padding:11px 12px;width:100%;min-height:48px;
+    font-variant-numeric:tabular-nums;
+  }
+  input[type=time]:focus{outline:2px solid rgba(255,179,92,.6);outline-offset:1px}
+
+  .preview{
+    margin:14px 0 0;padding:11px 12px;border-radius:11px;
+    background:#0c0f15;border:1px dashed var(--line);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11.5px;line-height:1.65;color:#cfd7e6;word-break:break-all
+  }
+  .preview .pl{color:var(--dim2);display:block;font-family:inherit;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+
+  .apply-wrap{margin-top:14px}
+  .apply-meta{font-size:12px;color:var(--dim2);text-align:center;margin-top:9px;min-height:17px}
+
+  .dev-state{
+    margin-top:14px;padding:12px;border-radius:12px;background:#0c0f15;border:1px solid var(--line);
+    font-size:12.5px;color:var(--dim);display:flex;flex-direction:column;gap:5px
+  }
+  .dev-state .line{display:flex;justify-content:space-between;gap:10px}
+  .dev-state .line b{color:#dfe5f0;font-weight:700;font-variant-numeric:tabular-nums}
+  .dev-state .ok{color:var(--green)}
+  .dev-state .no{color:var(--amber)}
+  .dev-state .bad{color:var(--red)}
+
+  /* log */
+  .log-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .log-head h2{margin:0}
+  .log-btns{display:flex;gap:6px}
+  #log{
+    height:250px;overflow-y:auto;overscroll-behavior:contain;
+    background:#080a0f;border:1px solid var(--line);border-radius:12px;
+    padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11.5px;line-height:1.7;color:#b9c2d4;
+    -webkit-overflow-scrolling:touch;
+  }
+  #log .l{white-space:pre-wrap;word-break:break-all;border-bottom:1px solid rgba(255,255,255,.04);padding:2px 0}
+  #log .l:last-child{border-bottom:0}
+  #log .t{color:#5b6478;margin-right:6px}
+  #log .l.send{color:#ffd7a8}
+  #log .l.recv{color:#a6e3c1}
+  #log .l.sys{color:#9fb4d8}
+  #log .l.warn{color:#ffcb8a}
+  #log .l.err{color:#ff9c9c}
+  #log .l.gap{color:#5b6478;font-style:italic}
+
+  details.manual{
+    border:1px solid var(--line);border-radius:12px;background:#0c0f15;padding:0;margin-top:12px;
+  }
+  details.manual summary{
+    cursor:pointer;padding:13px 14px;font-size:13px;font-weight:700;color:var(--dim);
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px
+  }
+  details.manual summary::-webkit-details-marker{display:none}
+  details.manual summary::after{content:"＋";color:var(--dim2);font-weight:400}
+  details.manual[open] summary::after{content:"－"}
+  .manual-body{padding:0 14px 14px}
+  .manual-body textarea{
+    width:100%;min-height:74px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12.5px;line-height:1.6;color:var(--text);background:#10141c;
+    border:1px solid var(--line);border-radius:10px;padding:10px;
+  }
+  .manual-body .mhint{font-size:11.5px;color:var(--dim2);margin:8px 0 10px}
+  .manual-body .samples{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .manual-body .samples button{
+    appearance:none;font-family:ui-monospace,monospace;font-size:10.5px;cursor:pointer;
+    padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.05);
+    border:1px solid var(--line);color:var(--dim)
+  }
+
+  footer{color:var(--dim2);font-size:11.5px;text-align:center;margin-top:18px;line-height:1.7}
+  footer code{font-size:11px;color:#7d869c}
+  .warn-inline{
+    display:none;margin-top:12px;padding:11px 12px;border-radius:11px;font-size:12.5px;
+    background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.32);color:#ffc9c9
+  }
+  .warn-inline.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow">Web Bluetooth · 테스트</p>
+    <h1>Halo Light<br>시계 밝기 컨트롤러</h1>
+    <p class="sub">기기 <code>Sunrise</code> · 서비스 <code>ae30</code> / 특성 <code>ae10</code><br>한 번에 한 줄, 시계 밝기 명령(0x75)만 보냅니다.</p>
+  </header>
+
+  <div class="notice">
+    <div class="t">⚠ 사용 전 확인</div>
+    <ul>
+      <li><b>기존 Halo Light 앱을 완전히 종료</b>하세요(최근 앱 목록에서 위로 밀어 닫기). 앱이 켜져 있으면 기기를 서로 뺏습니다.</li>
+      <li>안드로이드 <b>Chrome</b>에서만 동작합니다(HTTPS 필수). iPhone·카카오톡·인스타 등 인앱 브라우저에서는 안 됩니다.</li>
+      <li>블루투스와 위치 권한이 켜져 있어야 기기 검색이 됩니다.</li>
+    </ul>
+  </div>
+
+  <section class="card">
+    <h2><span class="num">1</span> 기기 연결</h2>
+    <div class="conn-row">
+      <span class="pill" id="pill"><span class="dot"></span><span id="pillText">연결 안 됨</span></span>
+      <button class="btn primary" id="btnConnect" style="flex:1;min-width:150px">기기 연결</button>
+    </div>
+
+    <div class="kv">
+      <div class="k">기기</div><div class="v" id="kName">—</div>
+      <div class="k">연결 유지</div><div class="v" id="kUptime">—</div>
+      <div class="k">마지막 응답</div><div class="v" id="kReply">—</div>
+    </div>
+
+    <div class="warn-inline" id="supportWarn"></div>
+    <div class="warn-inline" id="httpsWarn" style="background:rgba(255,179,92,.1);border-color:rgba(255,179,92,.32);color:#ffe0bb">
+      이 페이지는 HTTPS에서만 블루투스를 쓸 수 있습니다. <b>https://iopoio.github.io/halo-light.html</b> 로 열어 주세요.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span> 시계 밝기 설정</h2>
+
+    <div class="row">
+      <div>
+        <span class="label">자동 밝기</span>
+        <span class="hint">지정한 야간 시간대에 야간 밝기로 자동 전환</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="autoLight" checked aria-label="자동 밝기">
+        <span class="track"><span class="knob"></span></span>
+      </label>
+    </div>
+
+    <div class="slider-block">
+      <div class="slider-head">
+        <span class="label">주간 밝기 <span class="hint" style="display:inline">낮에 보이는 시계</span></span>
+        <span class="val"><span id="dayVal">100</span><small>%</small></span>
+      </div>
+      <input type="range" id="dayLight" min="0" max="100" step="1" value="100" aria-label="주간 밝기">
+      <div class="quick" id="dayQuick" data-target="dayLight"></div>
+    </div>
+
+    <div class="slider-block">
+      <div class="slider-head">
+        <span class="label">야간 밝기 <span class="hint" style="display:inline">자동 밝기 시간대</span></span>
+        <span class="val"><span id="nightVal">0</span><small>%</small></span>
+      </div>
+      <input type="range" id="nightLight" min="0" max="100" step="1" value="0" aria-label="야간 밝기">
+      <div class="quick" id="nightQuick" data-target="nightLight"></div>
+    </div>
+
+    <div class="time-grid">
+      <div class="field">
+        <label for="nightStart">야간 시작</label>
+        <input type="time" id="nightStart" value="22:00" step="60">
+      </div>
+      <div class="field">
+        <label for="nightEnd">야간 종료</label>
+        <input type="time" id="nightEnd" value="08:00" step="60">
+      </div>
+    </div>
+
+    <div class="preview">
+      <span class="pl">전송될 패킷 (19 byte)</span>
+      <span id="packetPreview">—</span>
+    </div>
+
+    <div class="apply-wrap">
+      <button class="btn primary full" id="btnApply" disabled>시계 밝기 적용 (1회 전송)</button>
+      <div class="apply-meta" id="applyMeta">연결 후 사용할 수 있습니다</div>
+    </div>
+
+    <div class="dev-state">
+      <div class="line"><span>마지막 전송</span><b id="stSent">—</b></div>
+      <div class="line"><span>기기 응답(0x76)</span><b id="stReply">—</b></div>
+      <div class="line"><span>경과</span><b id="stElapsed">—</b></div>
+      <div class="line"><span>기기에 저장된 값</span><b id="stDevice">—</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="log-head">
+      <h2 style="margin:0"><span class="num">3</span> 패킷 로그</h2>
+      <div class="log-btns">
+        <button class="btn small ghost" id="btnCopyLog">복사</button>
+        <button class="btn small ghost" id="btnClearLog">지우기</button>
+      </div>
+    </div>
+    <div id="log" role="log" aria-live="polite"></div>
+
+    <details class="manual">
+      <summary>수동 HEX 전송 (고급)</summary>
+      <div class="manual-body">
+        <div class="mhint">16진수만 입력하세요. 공백·콜론·<code>0x</code>는 자동으로 무시됩니다. 보낼 최소 1바이트 이상, 홀수 자리는 거부됩니다.</div>
+        <textarea id="manualHex" spellcheck="false" placeholder="BB0C000000000001017600AA"></textarea>
+        <div class="samples">
+          <button type="button" data-hex="BB0C000000000001017600AA">0x76 읽기(현재 밝기 설정)</button>
+          <button type="button" data-hex="BB0C000000000001017700AA">0x77 읽기(시계 시간)</button>
+        </div>
+        <button class="btn full" id="btnManual" disabled>수동 전송</button>
+        <div class="mhint" style="margin-bottom:0">※ <code>0x76</code>은 읽기 전용 조회입니다. 기기가 응답하면 위 로그에 <b>recv</b>로 찍히고 '기기에 저장된 값'이 갱신됩니다.</div>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    Web Bluetooth 테스트 페이지 · iopoio.github.io<br>
+    전송 실패가 반복되면 기기 펌웨어(V1.1.7) 쪽 문제일 수 있습니다.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SERVICE_UUID = "0000ae30-0000-1000-8000-00805f9b34fb";
+  var CHAR_UUID    = "0000ae10-0000-1000-8000-00805f9b34fb";
+
+  /* ---------- DOM ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var pill = $("pill"), pillText = $("pillText");
+  var btnConnect = $("btnConnect");
+  var kName = $("kName"), kUptime = $("kUptime"), kReply = $("kReply");
+  var autoLight = $("autoLight");
+  var dayLight = $("dayLight"), nightLight = $("nightLight");
+  var dayVal = $("dayVal"), nightVal = $("nightVal");
+  var nightStart = $("nightStart"), nightEnd = $("nightEnd");
+  var packetPreview = $("packetPreview");
+  var btnApply = $("btnApply"), applyMeta = $("applyMeta");
+  var stSent = $("stSent"), stReply = $("stReply"), stElapsed = $("stElapsed"), stDevice = $("stDevice");
+  var logEl = $("log");
+  var btnManual = $("btnManual"), manualHex = $("manualHex");
+  var supportWarn = $("supportWarn"), httpsWarn = $("httpsWarn");
+
+  /* ---------- state ---------- */
+  var device = null, server = null, characteristic = null;
+  var connectStart = 0;
+  var lastSendAt = 0;          // performance.now() of last write
+  var lastSendWall = null;     // Date of last write
+  var replyTimer = null;
+  var elapsedTimer = null;
+  var sending = false;
+  var sendLockUntil = 0;       // debounce quick double taps
+  var deviceValues = null;     // last parsed 0x76 payload
+
+  /* ---------- utilities ---------- */
+  function pad(n, w){ n = String(n); while(n.length < (w||2)) n = "0" + n; return n; }
+
+  function timeStr(d){
+    d = d || new Date();
+    return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + "." + pad(d.getMilliseconds(),3);
+  }
+
+  function hexBytes(u8){
+    var out = [];
+    for(var i=0;i<u8.length;i++) out.push(pad(u8[i].toString(16).toUpperCase().slice(-2),2));
+    return out.join(" ");
+  }
+
+  function hexCompact(u8){
+    return hexBytes(u8).replace(/ /g,"");
+  }
+
+  function log(kind, msg){
+    var d = document.createElement("div");
+    d.className = "l " + kind;
+    var t = document.createElement("span");
+    t.className = "t";
+    t.textContent = timeStr();
+    d.appendChild(t);
+    d.appendChild(document.createTextNode(msg));
+    var atBottom = logEl.scrollTop + logEl.clientHeight >= logEl.scrollHeight - 24;
+    logEl.appendChild(d);
+    if (logEl.children.length > 800) logEl.removeChild(logEl.firstChild);
+    if (atBottom) logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function setPill(kind, text){
+    pill.className = "pill" + (kind ? " " + kind : "");
+    pillText.textContent = text;
+  }
+
+  function isConnected(){
+    return !!(characteristic && server && server.connected);
+  }
+
+  /* ---------- packet builders ---------- */
+  // 19 bytes: BB 13 00 00 00 00 00 01 01 75 | auto night day nsH nsM neH neM | 00 AA
+  function buildLightPacket(o){
+    var b = [
+      0xBB,0x13,0x00,0x00,0x00,0x00,0x00,0x01,0x01,0x75,
+      o.auto ? 1 : 0,
+      clamp255(o.night),
+      clamp255(o.day),
+      clamp255(o.nsH), clamp255(o.nsM),
+      clamp255(o.neH), clamp255(o.neM),
+      0x00, 0xAA
+    ];
+    return new Uint8Array(b);
+  }
+
+  function buildQueryPacket(cmd){
+    // 12 bytes: BB 0C 00 00 00 00 00 01 01 <cmd> 00 AA
+    return new Uint8Array([0xBB,0x0C,0x00,0x00,0x00,0x00,0x00,0x01,0x01,cmd & 0xFF,0x00,0xAA]);
+  }
+
+  function clamp255(v){
+    v = parseInt(v, 10);
+    if (isNaN(v)) v = 0;
+    if (v < 0) v = 0;
+    if (v > 255) v = 255;
+    return v;
+  }
+
+  function parseTime(val, defH, defM){
+    if (!val || val.indexOf(":") < 0) return [defH, defM];
+    var p = val.split(":");
+    var h = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    if (isNaN(h) || h < 0 || h > 23) h = defH;
+    if (isNaN(m) || m < 0 || m > 59) m = defM;
+    return [h, m];
+  }
+
+  function currentForm(){
+    var ns = parseTime(nightStart.value, 22, 0);
+    var ne = parseTime(nightEnd.value, 8, 0);
+    return {
+      auto: autoLight.checked,
+      night: parseInt(nightLight.value, 10) || 0,
+      day: parseInt(dayLight.value, 10) || 0,
+      nsH: ns[0], nsM: ns[1],
+      neH: ne[0], neM: ne[1]
+    };
+  }
+
+  /* ---------- UI refresh ---------- */
+  function refreshSliderVisual(input, valueEl){
+    valueEl.textContent = input.value;
+    var pct = ((input.value - input.min) / (input.max - input.min)) * 100;
+    input.style.setProperty("--fill", pct + "%");
+  }
+
+  function markQuick(container, value){
+    var btns = container.querySelectorAll("button");
+    for (var i=0;i<btns.length;i++){
+      btns[i].className = (String(btns[i].getAttribute("data-val")) === String(value)) ? "on" : "";
+    }
+  }
+
+  function refreshAll(){
+    refreshSliderVisual(dayLight, dayVal);
+    refreshSliderVisual(nightLight, nightVal);
+    markQuick($("dayQuick"), dayLight.value);
+    markQuick($("nightQuick"), nightLight.value);
+
+    var f = currentForm();
+    var p = buildLightPacket(f);
+    packetPreview.textContent = hexBytes(p);
+    packetPreview.setAttribute("data-hex", hexCompact(p));
+    updateButtons();
+  }
+
+  function updateButtons(){
+    var conn = isConnected();
+    btnApply.disabled = !conn || sending;
+    btnManual.disabled = !conn || sending;
+    if (!conn){
+      applyMeta.textContent = "연결 후 사용할 수 있습니다";
+    } else if (sending){
+      applyMeta.textContent = "전송 중…";
+    } else {
+      applyMeta.textContent = "버튼을 누를 때만 1회 전송합니다 (드래그 중 전송 없음)";
+    }
+  }
+
+  function updateElapsed(){
+    if (!lastSendAt || !isConnected()){ return; }
+    var sec = (performance.now() - lastSendAt) / 1000;
+    stElapsed.textContent = sec.toFixed(1) + "초";
+    if (!lastSendWall) return;
+    kUptime.textContent = ((Date.now() - connectStart)/1000).toFixed(0) + "초 경과";
+  }
+
+  function startElapsedTimer(){
+    if (elapsedTimer) return;
+    elapsedTimer = setInterval(updateElapsed, 100);
+  }
+
+  function stopElapsedTimer(){
+    if (elapsedTimer){ clearInterval(elapsedTimer); elapsedTimer = null; }
+  }
+
+  /* ---------- BLE ---------- */
+  function checkSupport(){
+    var ok = true;
+    if (!("bluetooth" in navigator)){
+      ok = false;
+      supportWarn.className = "warn-inline show";
+      supportWarn.innerHTML = "이 브라우저는 Web Bluetooth를 지원하지 않습니다. <b>안드로이드 Chrome</b>에서 열어 주세요.";
+    }
+    if (location.protocol !== "https:" && location.hostname !== "localhost"){
+      ok = false;
+      httpsWarn.className = "warn-inline show";
+    }
+    if (!ok) btnConnect.disabled = true;
+    return ok;
+  }
+
+  function connect(){
+    if (!checkSupport()) return;
+    setPill("busy", "연결 중…");
+    btnConnect.disabled = true;
+    log("sys", "기기 검색 창을 엽니다 — 목록에서 Sunrise를 선택하세요");
+
+    navigator.bluetooth.requestDevice({
+      acceptAllDevices: true,
+      optionalServices: [SERVICE_UUID]
+    }).then(function(d){
+      device = d;
+      // Clean up any previous connection state on this device object
+      device.addEventListener("gattserverdisconnected", onDisconnected);
+      log("sys", "선택됨: " + (device.name || "(이름 없음)") + " / " + device.id);
+      setPill("busy", "GATT 연결 중…");
+      return device.gatt.connect();
+    }).then(function(s){
+      server = s;
+      connectStart = Date.now();
+      log("sys", "GATT 연결됨. 서비스 " + SERVICE_UUID + " 조회");
+      setPill("busy", "서비스 조회 중…");
+      return server.getPrimaryService(SERVICE_UUID);
+    }).then(function(svc){
+      log("sys", "서비스 확인. 특성 " + CHAR_UUID + " 조회");
+      return svc.getCharacteristic(CHAR_UUID);
+    }).then(function(ch){
+      characteristic = ch;
+      var props = characteristic.properties || {};
+      log("sys", "특성 확인 — " + describeProps(props));
+      if (!props.write && !props.writeWithoutResponse){
+        log("err", "이 특성은 쓰기를 지원하지 않는다고 보고합니다. 그래도 전송을 시도합니다.");
+      }
+      setPill("busy", "알림 등록 중…");
+      return characteristic.startNotifications();
+    }).then(function(){
+      characteristic.addEventListener("characteristicvaluechanged", onNotify);
+      var nm = (device && device.name) || "Sunrise";
+      kName.textContent = nm + " · " + (device ? device.id : "");
+      setPill("on", "연결됨");
+      btnConnect.textContent = "연결 해제";
+      btnConnect.disabled = false;
+      btnConnect.classList.remove("primary");
+      btnConnect.classList.add("danger");
+      log("sys", "알림(Notify) 등록 완료 — 준비됨. 이제 설정 후 [시계 밝기 적용]을 누르세요.");
+      startElapsedTimer();
+      kUptime.textContent = "0초 경과";
+      updateButtons();
+    }).catch(function(err){
+      log("err", "연결 실패: " + (err && err.name ? err.name + " — " : "") + (err && err.message ? err.message : String(err)));
+      setPill("off", "연결 안 됨");
+      btnConnect.disabled = false;
+      updateButtons();
+      if (err && err.name === "NotFoundError"){
+        log("warn", "기기 선택이 취소되었습니다. 기기의 전원과 블루투스를 확인하고 다시 시도하세요.");
+      }
+      if (err && err.name === "NetworkError"){
+        log("warn", "GATT 연결 단계에서 끊겼습니다. 기존 Halo Light 앱이 완전히 종료됐는지 확인하세요.");
+      }
+    });
+  }
+
+  function describeProps(p){
+    var parts = [];
+    if (p.read) parts.push("Read");
+    if (p.write) parts.push("Write");
+    if (p.writeWithoutResponse) parts.push("WriteNoResponse");
+    if (p.notify) parts.push("Notify");
+    if (p.indicate) parts.push("Indicate");
+    return parts.length ? parts.join(", ") : "(속성 없음)";
+  }
+
+  function onDisconnected(){
+    var elapsedConn = connectStart ? ((Date.now() - connectStart)/1000) : 0;
+    var sinceSend = (lastSendAt ? (performance.now() - lastSendAt)/1000 : null);
+
+    setPill("off", "연결 끊김");
+    btnConnect.textContent = "다시 연결";
+    btnConnect.disabled = false;
+    btnConnect.classList.remove("danger");
+    btnConnect.classList.add("primary");
+    server = null; characteristic = null;
+    sending = false;
+    if (replyTimer){ clearTimeout(replyTimer); replyTimer = null; }
+    stopElapsedTimer();
+    updateButtons();
+
+    if (sinceSend === null){
+      log("err", "연결 끊김 — 연결 후 " + elapsedConn.toFixed(1) + "초 (전송 없음)");
+    } else if (sinceSend < 1.2){
+      log("err", "연결 끊김 — 마지막 전송 후 " + sinceSend.toFixed(2) + "초 (즉시 끊김)");
+    } else {
+      log("err", "연결 끊김 — 마지막 전송 후 " + sinceSend.toFixed(2) + "초 지나서 끊김" + (sinceSend >= 3 ? " ← 무응답 타임아웃 패턴" : ""));
+    }
+    stReply.textContent = stReply.textContent.indexOf("응답") >= 0 ? stReply.textContent : "응답 없음(끊김)";
+    stReply.className = "bad";
+    kReply.textContent = "끊김 (" + timeStr() + ")";
+  }
+
+  function onNotify(event){
+    var v = event.target.value;
+    var u8 = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
+    var h = hexBytes(u8);
+    log("recv", "← " + h + "  (" + u8.length + "B)");
+    kReply.textContent = timeStr() + " 수신";
+
+    // reply wait timer satisfied
+    if (replyTimer){
+      clearTimeout(replyTimer);
+      replyTimer = null;
+      var ms = lastSendAt ? (performance.now() - lastSendAt) : 0;
+      stReply.textContent = "응답 O (" + (ms/1000).toFixed(2) + "초)";
+      stReply.className = "ok";
+      log("sys", "기기 응답 도착 — 마지막 전송 후 " + (ms/1000).toFixed(2) + "초");
+    }
+
+    // parse light status (0x76) and clock time (0x77) replies
+    if (u8.length >= 19 && u8[0] === 0xBB && u8[9] === 0x76){
+      applyDeviceValues(u8);
+    } else if (u8.length >= 19 && u8[0] === 0xBB && u8[9] === 0x77){
+      // yyyy MM dd hh mm ss
+      var yr = ((u8[10] << 8) | u8[11]);
+      var mo = u8[12], dd = u8[13], hh = u8[14], mi = u8[15], ss = u8[16];
+      log("sys", "기기 시계: " + yr + "-" + pad(mo) + "-" + pad(dd) + " " + pad(hh) + ":" + pad(mi) + ":" + pad(ss));
+    }
+  }
+
+  function applyDeviceValues(u8){
+    var auto = u8[10] === 1;
+    var night = u8[11], day = u8[12];
+    var nsH = u8[13], nsM = u8[14], neH = u8[15], neM = u8[16];
+    deviceValues = {auto:auto, night:night, day:day, nsH:nsH, nsM:nsM, neH:neH, neM:neM};
+    var txt = (auto ? "자동 ON" : "자동 OFF") + " / 야간 " + night + "% / 주간 " + day + "% / " +
+              pad(nsH) + ":" + pad(nsM) + "~" + pad(neH) + ":" + pad(neM);
+    stDevice.textContent = txt;
+    stDevice.className = "ok";
+    log("sys", "기기에 저장된 밝기 설정 — " + txt);
+  }
+
+  /* ---------- write ---------- */
+  function chooseWriteMethod(){
+    var props = (characteristic && characteristic.properties) || {};
+    // 본 기기 특성은 Read/Write/Notify(0x1a) — 응답형 쓰기를 우선 사용
+    if (props.writeWithoutResponse && !props.write) return "without-response";
+    return "with-response";
+  }
+
+  function writeBytes(u8, label){
+    if (!characteristic){ log("err", "연결되어 있지 않습니다"); return Promise.reject(new Error("not connected")); }
+    var method = chooseWriteMethod();
+    var t0 = performance.now();
+    var p;
+    if (method === "with-response" && typeof characteristic.writeValueWithResponse === "function"){
+      p = characteristic.writeValueWithResponse(u8);
+    } else if (typeof characteristic.writeValueWithoutResponse === "function" && method === "without-response"){
+      p = characteristic.writeValueWithoutResponse(u8);
+    } else if (typeof characteristic.writeValue === "function"){
+      method = "legacy";
+      p = characteristic.writeValue(u8);
+    } else {
+      return Promise.reject(new Error("no write method"));
+    }
+    return p.then(function(){
+      var ms = performance.now() - t0;
+      log("sys", label + " 전송 완료 (" + method + ", " + ms.toFixed(0) + "ms)");
+    }, function(err){
+      // 한 번은 다른 방식으로 재시도 (기기 특성상 응답형이 거부될 수 있음)
+      log("warn", label + " 쓰기 실패(" + method + "): " + (err && err.message ? err.message : err) + " — 다른 방식으로 재시도");
+      var alt;
+      if (method === "with-response" && typeof characteristic.writeValueWithoutResponse === "function"){
+        alt = characteristic.writeValueWithoutResponse(u8);
+      } else if (typeof characteristic.writeValue === "function"){
+        alt = characteristic.writeValue(u8);
+      } else {
+        throw err;
+      }
+      var t1 = performance.now();
+      return alt.then(function(){
+        log("sys", label + " 재시도 전송 완료 (대체 방식, " + (performance.now()-t1).toFixed(0) + "ms)");
+      });
+    });
+  }
+
+  function applyBrightness(){
+    if (!isConnected() || sending) return;
+    if (Date.now() < sendLockUntil) {
+      log("warn", "너무 빠른 재클릭은 무시했습니다(중복 전송 방지)");
+      return;
+    }
+    var f = currentForm();
+    var u8 = buildLightPacket(f);
+    var h = hexBytes(u8);
+
+    sending = true;
+    lastSendAt = performance.now();
+    lastSendWall = new Date();
+    updateButtons();
+    stSent.textContent = hexCompact(u8) + " @ " + timeStr();
+    stReply.textContent = "대기 중…";
+    stReply.className = "no";
+    stElapsed.textContent = "0.0초";
+    log("send", "→ " + h + "  (19B) " + describeForm(f));
+
+    writeBytes(u8, "시계 밝기").then(function(){
+      sending = false;
+      sendLockUntil = Date.now() + 700;
+      updateButtons();
+      // wait up to 6s for a reply
+      if (replyTimer) clearTimeout(replyTimer);
+      replyTimer = setTimeout(function(){
+        replyTimer = null;
+        var sec = (performance.now() - lastSendAt)/1000;
+        if (isConnected()){
+          stReply.textContent = "응답 없음 (" + sec.toFixed(1) + "초)";
+          stReply.className = "bad";
+          log("warn", "기기 응답이 " + sec.toFixed(1) + "초째 없습니다 — 이 명령에서 기기가 멈추는지 지켜보세요");
+        }
+      }, 6000);
+    }).catch(function(err){
+      sending = false;
+      sendLockUntil = Date.now() + 400;
+      updateButtons();
+      stReply.textContent = "전송 실패";
+      stReply.className = "bad";
+      log("err", "전송 실패: " + (err && err.message ? err.message : err));
+    });
+  }
+
+  function describeForm(f){
+    return "자동" + (f.auto ? "ON" : "OFF") + " 야간" + f.night + "% 주간" + f.day + "% " +
+           pad(f.nsH) + ":" + pad(f.nsM) + "~" + pad(f.neH) + ":" + pad(f.neM);
+  }
+
+  function sendManual(){
+    if (!isConnected() || sending) return;
+    var raw = manualHex.value.replace(/0x/gi, "").replace(/[^0-9a-fA-F]/g, "");
+    if (!raw.length){ log("warn", "보낼 HEX가 없습니다"); return; }
+    if (raw.length % 2 !== 0){ log("err", "HEX 자릿수가 홀수입니다(" + raw.length + "자리) — 2자리씩 맞춰 주세요"); return; }
+    var bytes = new Uint8Array(raw.length/2);
+    for (var i=0;i<bytes.length;i++) bytes[i] = parseInt(raw.substr(i*2,2),16);
+    if (bytes.length > 512){ log("err", "패킷이 너무 깁니다"); return; }
+
+    sending = true;
+    lastSendAt = performance.now();
+    lastSendWall = new Date();
+    updateButtons();
+    stSent.textContent = hexCompact(bytes) + " @ " + timeStr();
+    stElapsed.textContent = "0.0초";
+    log("send", "→ " + hexBytes(bytes) + "  (" + bytes.length + "B, 수동)");
+
+    writeBytes(bytes, "수동").then(function(){
+      sending = false;
+      sendLockUntil = Date.now() + 500;
+      updateButtons();
+    }).catch(function(err){
+      sending = false;
+      sendLockUntil = Date.now() + 400;
+      updateButtons();
+      log("err", "수동 전송 실패: " + (err && err.message ? err.message : err));
+    });
+  }
+
+  /* ---------- events ---------- */
+  btnConnect.addEventListener("click", function(){
+    if (isConnected()){
+      log("sys", "사용자가 연결을 해제했습니다");
+      try { device.gatt.disconnect(); } catch(e){}
+      return;
+    }
+    if (device && device.gatt && device.gatt.connected === false){
+      // reuse the granted device without a new chooser when possible
+      log("sys", "이전 기기로 다시 연결 시도: " + (device.name || device.id));
+      setPill("busy", "재연결 중…");
+      btnConnect.disabled = true;
+      server = null; characteristic = null;
+      device.gatt.connect().then(function(s){
+        server = s; connectStart = Date.now();
+        log("sys", "GATT 재연결됨. 서비스 조회");
+        return server.getPrimaryService(SERVICE_UUID);
+      }).then(function(svc){ return svc.getCharacteristic(CHAR_UUID); })
+      .then(function(ch){
+        characteristic = ch;
+        log("sys", "특성 확인 — " + describeProps(characteristic.properties || {}));
+        return characteristic.startNotifications();
+      }).then(function(){
+        characteristic.addEventListener("characteristicvaluechanged", onNotify);
+        setPill("on", "연결됨");
+        btnConnect.textContent = "연결 해제";
+        btnConnect.disabled = false;
+        btnConnect.classList.remove("primary");
+        btnConnect.classList.add("danger");
+        log("sys", "알림 등록 완료 — 준비됨");
+        startElapsedTimer();
+        updateButtons();
+      }).catch(function(err){
+        log("err", "재연결 실패: " + (err && err.message ? err.message : err) + " — 기기 선택을 다시 엽니다");
+        setPill("off", "연결 안 됨");
+        btnConnect.disabled = false;
+        device = null;
+        connect();
+      });
+      return;
+    }
+    connect();
+  });
+
+  autoLight.addEventListener("change", refreshAll);
+  dayLight.addEventListener("input", refreshAll);
+  nightLight.addEventListener("input", refreshAll);
+  nightStart.addEventListener("input", refreshAll);
+  nightEnd.addEventListener("input", refreshAll);
+  nightStart.addEventListener("change", refreshAll);
+  nightEnd.addEventListener("change", refreshAll);
+
+  function buildQuick(container, input, valueEl){
+    [0,25,50,75,100].forEach(function(v){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = v + (v === 100 ? "%" : "%");
+      b.setAttribute("data-val", v);
+      b.addEventListener("click", function(){
+        input.value = v;
+        refreshAll();
+      });
+      container.appendChild(b);
+    });
+  }
+  buildQuick($("dayQuick"), dayLight, dayVal);
+  buildQuick($("nightQuick"), nightLight, nightVal);
+
+  btnApply.addEventListener("click", applyBrightness);
+  btnManual.addEventListener("click", sendManual);
+
+  var mSample = document.querySelectorAll(".samples button");
+  for (var i=0;i<mSample.length;i++){
+    mSample[i].addEventListener("click", function(){
+      manualHex.value = this.getAttribute("data-hex");
+    });
+  }
+
+  $("btnClearLog").addEventListener("click", function(){
+    logEl.innerHTML = "";
+    log("sys", "로그를 지웠습니다");
+  });
+
+  $("btnCopyLog").addEventListener("click", function(){
+    var txt = logEl.innerText;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        log("sys", "로그를 클립보드에 복사했습니다");
+      }, function(){
+        log("warn", "복사 권한이 없어 실패했습니다. 길게 눌러 직접 선택하세요");
+      });
+    } else {
+      log("warn", "이 브라우저는 클립보드 복사를 지원하지 않습니다");
+    }
+  });
+
+  // warn before unload while connected
+  window.addEventListener("beforeunload", function(e){
+    if (isConnected()){ e.preventDefault(); e.returnValue = ""; }
+  });
+
+  /* ---------- boot ---------- */
+  checkSupport();
+  refreshAll();
+  log("sys", "Halo Light 시계 밝기 컨트롤러 — 준비됨. 기존 앱을 종료한 뒤 [기기 연결]을 누르세요.");
+  log("sys", "0x75 패킷 = BB13 000000000001 01 75 + [자동][야간][주간][시작H][시작M][종료H][종료M] + 00 AA (19B)");
+
+  // expose for testing
+  window.__halo = {
+    buildLightPacket: buildLightPacket,
+    buildQueryPacket: buildQueryPacket,
+    hexBytes: hexBytes,
+    currentForm: currentForm
+  };
+})();
+</script>
+</body>
+</html>
