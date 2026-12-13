@@ -499,7 +499,7 @@
   }
 
   function isTimeValid(el){
-    return !!el.value && /^\\d{2}:\\d{2}/.test(el.value) && el.checkValidity();
+    return !!el.value && el.value.split(":").length === 2 && el.checkValidity();
   }
 
   function timesValid(){
