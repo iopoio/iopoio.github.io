@@ -197,7 +197,7 @@
     font-size:12.5px;color:var(--dim);display:flex;flex-direction:column;gap:5px
   }
   .dev-state .line{display:flex;justify-content:space-between;gap:10px}
-  .dev-state .line b{color:#dfe5f0;font-weight:700;font-variant-numeric:tabular-nums}
+  .dev-state .line b{color:#dfe5f0;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all;text-align:right}
   .dev-state .ok{color:var(--green)}
   .dev-state .no{color:var(--amber)}
   .dev-state .bad{color:var(--red)}
@@ -343,6 +343,7 @@
 
     <div class="apply-wrap">
       <button class="btn primary full" id="btnApply" disabled>시계 밝기 적용 (1회 전송)</button>
+      <button class="btn full ghost" id="btnRead" disabled style="margin-top:8px">기기에 저장된 값 읽기 (0x76)</button>
       <div class="apply-meta" id="applyMeta">연결 후 사용할 수 있습니다</div>
     </div>
 
@@ -402,7 +403,7 @@
   var dayVal = $("dayVal"), nightVal = $("nightVal");
   var nightStart = $("nightStart"), nightEnd = $("nightEnd");
   var packetPreview = $("packetPreview");
-  var btnApply = $("btnApply"), applyMeta = $("applyMeta");
+  var btnApply = $("btnApply"), btnRead = $("btnRead"), applyMeta = $("applyMeta");
   var stSent = $("stSent"), stReply = $("stReply"), stElapsed = $("stElapsed"), stDevice = $("stDevice");
   var logEl = $("log");
   var btnManual = $("btnManual"), manualHex = $("manualHex");
@@ -539,6 +540,7 @@
   function updateButtons(){
     var conn = isConnected();
     btnApply.disabled = !conn || sending;
+    btnRead.disabled = !conn || sending;
     btnManual.disabled = !conn || sending;
     if (!conn){
       applyMeta.textContent = "연결 후 사용할 수 있습니다";
@@ -733,15 +735,20 @@
     var method = chooseWriteMethod();
     var t0 = performance.now();
     var p;
-    if (method === "with-response" && typeof characteristic.writeValueWithResponse === "function"){
-      p = characteristic.writeValueWithResponse(u8);
-    } else if (typeof characteristic.writeValueWithoutResponse === "function" && method === "without-response"){
-      p = characteristic.writeValueWithoutResponse(u8);
-    } else if (typeof characteristic.writeValue === "function"){
-      method = "legacy";
-      p = characteristic.writeValue(u8);
-    } else {
-      return Promise.reject(new Error("no write method"));
+    try {
+      if (method === "with-response" && typeof characteristic.writeValueWithResponse === "function"){
+        p = characteristic.writeValueWithResponse(u8);
+      } else if (typeof characteristic.writeValueWithoutResponse === "function" && method === "without-response"){
+        p = characteristic.writeValueWithoutResponse(u8);
+      } else if (typeof characteristic.writeValue === "function"){
+        method = "legacy";
+        p = characteristic.writeValue(u8);
+      } else {
+        return Promise.reject(new Error("no write method"));
+      }
+    } catch(e){
+      log("err", label + " 쓰기 호출 오류(" + method + "): " + (e && e.message ? e.message : e));
+      return Promise.reject(e);
     }
     return p.then(function(){
       var ms = performance.now() - t0;
@@ -913,6 +920,29 @@
 
   btnApply.addEventListener("click", applyBrightness);
   btnManual.addEventListener("click", sendManual);
+
+  btnRead.addEventListener("click", function(){
+    if (!isConnected() || sending) return;
+    var u8 = buildQueryPacket(0x76);
+    sending = true;
+    lastSendAt = performance.now();
+    lastSendWall = new Date();
+    updateButtons();
+    stSent.textContent = hexCompact(u8) + " @ " + timeStr();
+    stReply.textContent = "대기 중…";
+    stReply.className = "no";
+    log("send", "→ " + hexBytes(u8) + "  (12B, 0x76 읽기)");
+    writeBytes(u8, "0x76 읽기").then(function(){
+      sending = false;
+      sendLockUntil = Date.now() + 500;
+      updateButtons();
+    }).catch(function(err){
+      sending = false;
+      sendLockUntil = Date.now() + 400;
+      updateButtons();
+      log("err", "0x76 읽기 실패: " + (err && err.message ? err.message : err));
+    });
+  });
 
   var mSample = document.querySelectorAll(".samples button");
   for (var i=0;i<mSample.length;i++){
