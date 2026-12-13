@@ -498,6 +498,14 @@
     return [h, m];
   }
 
+  function isTimeValid(el){
+    return !!el.value && /^\\d{2}:\\d{2}/.test(el.value) && el.checkValidity();
+  }
+
+  function timesValid(){
+    return isTimeValid(nightStart) && isTimeValid(nightEnd);
+  }
+
   function currentForm(){
     var ns = parseTime(nightStart.value, 22, 0);
     var ne = parseTime(nightEnd.value, 8, 0);
@@ -531,18 +539,26 @@
     markQuick($("nightQuick"), nightLight.value);
 
     var f = currentForm();
-    var p = buildLightPacket(f);
-    packetPreview.textContent = hexBytes(p);
-    packetPreview.setAttribute("data-hex", hexCompact(p));
+    if (!timesValid()){
+      packetPreview.textContent = "야간 시작·종료 시간을 먼저 입력하세요";
+      packetPreview.removeAttribute("data-hex");
+    } else {
+      var p = buildLightPacket(f);
+      packetPreview.textContent = hexBytes(p);
+      packetPreview.setAttribute("data-hex", hexCompact(p));
+    }
     updateButtons();
   }
 
   function updateButtons(){
     var conn = isConnected();
-    btnApply.disabled = !conn || sending;
+    var tv = timesValid();
+    btnApply.disabled = !conn || sending || !tv;
     btnRead.disabled = !conn || sending;
     btnManual.disabled = !conn || sending;
-    if (!conn){
+    if (!tv){
+      applyMeta.textContent = "야간 시작·종료 시간을 입력해야 전송할 수 있습니다";
+    } else if (!conn){
       applyMeta.textContent = "연결 후 사용할 수 있습니다";
     } else if (sending){
       applyMeta.textContent = "전송 중…";
@@ -773,6 +789,7 @@
 
   function applyBrightness(){
     if (!isConnected() || sending) return;
+    if (!timesValid()){ log("warn", "야간 시작·종료 시간을 입력해야 전송할 수 있습니다"); return; }
     if (Date.now() < sendLockUntil) {
       log("warn", "너무 빠른 재클릭은 무시했습니다(중복 전송 방지)");
       return;
