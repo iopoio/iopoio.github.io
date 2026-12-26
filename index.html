@@ -12,7 +12,7 @@
   gtag('config', 'G-X54MWFWBCG');
 </script>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="pofol-verify" content="pofol-verify-ccee246565495250">
 <title>채영화 — 신사업·서비스 기획 13년차</title>
@@ -141,6 +141,16 @@ section{scroll-margin-top:var(--bar)}
 .more-cases a{display:grid;grid-template-columns:180px 1fr 260px;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
 .more-cases .k{font-size:13px;color:var(--muted)}.more-cases .t{font-size:18px;font-weight:600}.more-cases .c{font-size:14px;color:var(--muted);justify-self:end}
 .more-cases a:hover .t{color:var(--green)}
+.wf-home{margin:0 0 110px}
+.wf-home .more-h{margin-bottom:12px}
+.wf-home .lede-home{color:var(--muted);max-width:40em;margin:0 0 28px}
+.wf-home ul{list-style:none;border-top:1px solid var(--line)}
+.wf-home a{display:grid;grid-template-columns:88px 1fr 220px;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+.wf-home .k{font-family:var(--serif);font-size:22px;color:var(--muted)}
+.wf-home .t{font-size:20px;font-weight:700}
+.wf-home .c{font-size:14px;color:var(--muted);justify-self:end}
+.wf-home a:hover .t{color:var(--green)}
+.wf-home .all{display:inline-block;margin-top:22px;font-size:15px;font-weight:600;border-bottom:1px solid currentColor;text-decoration:none}
 
 /* chapter II */
 .ch2{background:var(--paper)}
@@ -182,12 +192,13 @@ section{scroll-margin-top:var(--bar)}
   .career li{grid-template-columns:1fr;gap:4px}
   .past-row{grid-template-columns:1fr;gap:12px;padding:32px 0}
   .more-cases a{grid-template-columns:1fr;gap:2px}.more-cases .c{justify-self:start}
+  .wf-home a{grid-template-columns:1fr;gap:4px}.wf-home .c{justify-self:start}
   .flow-wrap .lede{margin-top:-12px}
   .close{padding:calc(var(--bar) + 64px) 22px calc(var(--bar) + 32px)}
   .close .row{flex-direction:column;align-items:flex-start;gap:18px}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"채영화","jobTitle":"신사업·서비스 기획","url":"https://iopoio.github.io/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://iopoio.github.io/#person","name":"채영화","alternateName":"Chae Younghwa","jobTitle":"신사업·서비스 기획","url":"https://iopoio.github.io/","email":"chaejenn@gmail.com","sameAs":["https://www.linkedin.com/in/chae00123/"]},{"@type":"WebSite","name":"채영화 포트폴리오","url":"https://iopoio.github.io/","inLanguage":"ko","publisher":{"@id":"https://iopoio.github.io/#person"}}]}</script>
 </head>
 <body>
 <header class="bar top"><span class="brand">Chae Younghwa</span><span class="mid"></span><span class="sec" aria-live="polite">Portfolio</span></header>
@@ -254,6 +265,17 @@ section{scroll-margin-top:var(--bar)}
     <a class="case" href="career-cases.html#n8n"><span class="no">04</span>
       <div><h3>n8n 뉴스 요약 뉴스레터</h3><p class="meta">학습 프로젝트 · 2026 · n8n · Docker · RSS · Gemini · Gmail</p><p class="meta">패스트캠퍼스 「누구나 도전! Cursor AI로 완성하는 실전 프로젝트」 수료 · 2026.09 — 10 · n8n 워크플로·API·Webhook·MCP·RAG 31강</p></div>
       <div><p>n8n을 직접 설치(셀프호스팅, Docker)해 배우면서 만든 프로젝트입니다. 매일 오전 8시 스케줄로 연합뉴스 RSS를 읽고, Gemini(AI Agent 노드)로 기사를 묶어 요약한 HTML 브리핑을 Gmail로 보내도록 구성했습니다.</p><p class="tools">Schedule 08:00 → RSS(연합뉴스) → Gemini 요약 → Gmail HTML 발송</p><span class="go">자세히 보기</span></div></a>
+  </div>
+
+  <div class="wf-home" id="workflows">
+    <h3 class="more-h">워크플로우 설계 사례</h3>
+    <p class="lede-home">반복 업무를 흐름으로 나눈 설계 사례입니다. 자동화할 일과 담당자가 확인할 일을 구분하며, 고객사 성과 수치는 넣지 않았습니다.</p>
+    <ul>
+      <li><a href="workflow-inquiry.html"><span class="k">01</span><span class="t">문의 분류 · 이원화 Q&amp;A 상담 자동화</span><span class="c">운영 · CS</span></a></li>
+      <li><a href="workflow-planning.html"><span class="k">02</span><span class="t">RFP·아이디어 → IA · 기능정의서 · 누락 화면 검수</span><span class="c">기획 · 제안</span></a></li>
+      <li><a href="workflow-meeting.html"><span class="k">03</span><span class="t">회의 녹음 → 보완 인터뷰 · 최종 회의록 · 액션아이템</span><span class="c">사내 협업 · 운영</span></a></li>
+    </ul>
+    <a class="all" href="workflows.html">설계 사례 전체 보기</a>
   </div>
 </section>
 

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X54MWFWBCG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X54MWFWBCG');
+</script>
+<meta charset="UTF-8">
+<meta name="robots" content="index,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>회의 녹음 → 보완 인터뷰 · 최종 회의록 · 액션아이템 워크플로우 — 채영화</title>
+<meta name="description" content="회의 녹음에서 1차 회의록을 뽑고, 담당자·마감일·전제조건이 비면 짧은 보완 질문을 보낸 뒤 최종 회의록과 업무 보드 카드를 확정하는 협업 워크플로우 설계 사례입니다.">
+<link rel="canonical" href="https://iopoio.github.io/workflow-meeting.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://iopoio.github.io/workflow-meeting.html">
+<meta property="og:title" content="회의 녹음 → 보완 인터뷰 · 최종 회의록 · 액션아이템 워크플로우 — 채영화">
+<meta property="og:description" content="회의 녹음에서 1차 회의록을 뽑고, 담당자·마감일·전제조건이 비면 짧은 보완 질문을 보낸 뒤 최종 회의록과 업무 보드 카드를 확정하는 협업 워크플로우 설계 사례입니다.">
+<meta property="og:image" content="https://iopoio.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Hahmlet:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/case.css">
+<link rel="stylesheet" href="assets/css/workflow.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://iopoio.github.io/#person",
+      "name": "채영화",
+      "jobTitle": "신사업·서비스 기획",
+      "url": "https://iopoio.github.io/",
+      "email": "chaejenn@gmail.com"
+    },
+    {
+      "@type": "Service",
+      "name": "회의 녹음 기반 회의록·액션아이템 확정 워크플로우 설계",
+      "provider": {"@id": "https://iopoio.github.io/#person"},
+      "description": "회의 녹음에서 1차 회의록과 액션아이템 초안을 만들고, 빠진 담당자·마감일·전제조건을 짧은 보완 질문으로 채운 뒤 최종 회의록과 업무 보드 카드를 확정하는 설계입니다.",
+      "url": "https://iopoio.github.io/workflow-meeting.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "포트폴리오", "item": "https://iopoio.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "워크플로우 설계 사례", "item": "https://iopoio.github.io/workflows.html"},
+        {"@type": "ListItem", "position": 3, "name": "회의록 · 액션아이템", "item": "https://iopoio.github.io/workflow-meeting.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "녹음만으로 최종 회의록이 바로 나오나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "1차 초안은 녹음에서 만듭니다. 담당자, 마감일, 전제조건이 비어 있으면 짧은 보완 질문을 보내고, 회신이 온 뒤에 최종본을 확정합니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "노션, 트렐로, 슬랙과 연동할 수 있나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "최종 회의록은 노션, 할 일은 트렐로 같은 업무 보드, 보완 질문과 리마인드는 슬랙·메신저처럼 팀이 쓰는 도구에 맞출 수 있습니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "도입 범위와 기간은 어떻게 정하나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "주간 미팅처럼 반복되는 회의 하나부터 맞추는 것을 권합니다. 참석자 수, 보완 회신 채널, 보드 규칙에 따라 범위가 달라집니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "구축 문의는 어떻게 하면 되나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "chaejenn@gmail.com 으로 회의 주기, 지금 쓰는 문서·보드·메신저, 회의록에서 자주 빠지는 항목을 보내 주시면 됩니다."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar top"><a class="brand" href="index.html">Chae Younghwa</a><span class="mid"></span><span class="sec">사례 3 · 사내 협업</span></header>
+
+<main>
+  <article>
+    <section class="case-hero">
+      <div>
+        <nav class="wf-crumb" aria-label="위치">
+          <a href="index.html">포트폴리오</a>
+          <span aria-hidden="true">/</span>
+          <a href="workflows.html">워크플로우 설계 사례</a>
+          <span aria-hidden="true">/</span>
+          <span>사례 3</span>
+        </nav>
+        <span class="wf-kicker">워크플로우 설계 사례 · 사내 협업·운영</span>
+        <h1 class="case-title">회의 녹음 → 보완 인터뷰 ·<br>최종 회의록 · 액션아이템</h1>
+        <div class="wf-answer">
+          <p>회의 녹음을 올리면 1차 회의록과 액션아이템 초안을 만들고, 담당자·마감일·전제조건이 비어 있으면 짧은 보완 질문을 보낸 뒤, 회신을 반영해 최종 회의록과 업무 보드 카드를 확정하는 흐름입니다.</p>
+          <p>요약에서 끝나지 않고, 누가 언제까지 무엇을 하는지가 남은 실행 가능한 회의록이 필요한 팀에 맞춘 설계입니다. 노션, 트렐로, 슬랙처럼 이미 쓰는 협업 도구에 맞춰 연결합니다.</p>
+        </div>
+        <p class="wf-note">설계 사례입니다. 특정 팀의 회의 시간 절감 수치나 실행률은 포함하지 않았습니다.</p>
+      </div>
+      <aside class="case-meta" aria-label="사례 정보">
+        <div class="meta-item"><div class="meta-label">영역</div><div class="meta-value">사내 협업 · 운영</div></div>
+        <div class="meta-item"><div class="meta-label">입력</div><div class="meta-value">회의 녹음 파일</div></div>
+        <div class="meta-item"><div class="meta-label">보완</div><div class="meta-value highlight">짧은 회신으로 빈칸 채움</div></div>
+        <div class="meta-item"><div class="meta-label">확정</div><div class="meta-value">회의록 · 보드 카드 · 리마인드</div></div>
+      </aside>
+    </section>
+
+    <div class="case-content">
+      <section class="case-section" aria-labelledby="flow-heading">
+        <div class="case-section-label">01 · Flow</div>
+        <h2 id="flow-heading">이렇게 만듭니다</h2>
+        <p>녹음에서 바로 최종본을 단정하지 않습니다. 초안을 만든 뒤 빠진 실행 정보를 찾고, 담당자가 짧게 답하면 그 내용으로 회의록과 할 일을 확정합니다.</p>
+        <figure class="wf-diagram">
+          <svg viewBox="0 0 960 400" role="img" aria-labelledby="meet-svg-title meet-svg-desc">
+            <title id="meet-svg-title">회의 녹음에서 최종 회의록과 액션아이템까지의 흐름</title>
+            <desc id="meet-svg-desc">녹음 업로드 후 1차 회의록을 만들고, 빠진 정보를 찾아 보완 질문을 보낸 뒤 회신을 반영해 회의록과 업무 보드 카드를 확정합니다.</desc>
+            <rect x="20" y="24" width="168" height="68" rx="4" fill="#2B2825" stroke="#B9B1A6"/>
+            <text x="104" y="54" text-anchor="middle" fill="#F3EEE7" font-size="14" font-family="Pretendard, sans-serif">회의 녹음 업로드</text>
+            <text x="104" y="74" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">파일 접수</text>
+            <path d="M188 58 H226" stroke="#B9B1A6"/>
+            <polygon points="226,54 234,58 226,62" fill="#B9B1A6"/>
+            <rect x="234" y="24" width="210" height="68" rx="4" fill="#2B2825" stroke="#C9B8E8"/>
+            <text x="339" y="54" text-anchor="middle" fill="#F3EEE7" font-size="14" font-family="Pretendard, sans-serif">1차 회의록 · 할 일 초안</text>
+            <text x="339" y="74" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">노션 스타일 정리</text>
+            <path d="M444 58 H482" stroke="#B9B1A6"/>
+            <polygon points="482,54 490,58 482,62" fill="#B9B1A6"/>
+            <rect x="490" y="24" width="210" height="68" rx="4" fill="#2B2825" stroke="#C9B8E8"/>
+            <text x="595" y="54" text-anchor="middle" fill="#F3EEE7" font-size="14" font-family="Pretendard, sans-serif">빠진 정보 탐지</text>
+            <text x="595" y="74" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">담당자 · 마감 · 전제조건</text>
+            <path d="M700 58 H738" stroke="#B9B1A6"/>
+            <polygon points="738,54 746,58 738,62" fill="#B9B1A6"/>
+            <rect x="746" y="24" width="194" height="68" rx="4" fill="#2B2825" stroke="#E7B07E"/>
+            <text x="843" y="54" text-anchor="middle" fill="#E7B07E" font-size="14" font-family="Pretendard, sans-serif">보완 인터뷰 질문</text>
+            <text x="843" y="74" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">짧게 답할 수 있게</text>
+            <path d="M843 92 V140" stroke="#E7B07E"/>
+            <polygon points="839,140 843,148 847,140" fill="#E7B07E"/>
+            <rect x="490" y="148" width="450" height="68" rx="4" fill="#2B2825" stroke="#E7B07E"/>
+            <text x="715" y="178" text-anchor="middle" fill="#E7B07E" font-size="14" font-family="Pretendard, sans-serif">담당자 짧은 회신</text>
+            <text x="715" y="198" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">슬랙 · 메신저</text>
+            <path d="M715 216 V256" stroke="#B9B1A6"/>
+            <polygon points="711,256 715,264 719,256" fill="#B9B1A6"/>
+            <rect x="234" y="264" width="250" height="68" rx="4" fill="#2B2825" stroke="#8FC7A6"/>
+            <text x="359" y="294" text-anchor="middle" fill="#8FC7A6" font-size="14" font-family="Pretendard, sans-serif">최종 회의록 확정</text>
+            <text x="359" y="314" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">노션</text>
+            <rect x="546" y="264" width="394" height="68" rx="4" fill="#2B2825" stroke="#8FC7A6"/>
+            <text x="743" y="294" text-anchor="middle" fill="#8FC7A6" font-size="14" font-family="Pretendard, sans-serif">업무 보드 카드 · 마감 리마인드</text>
+            <text x="743" y="314" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">트렐로 등</text>
+            <path d="M484 298 H546" stroke="#8FC7A6"/>
+            <polygon points="546,294 554,298 546,302" fill="#8FC7A6"/>
+            <text x="480" y="368" text-anchor="middle" fill="#B9B1A6" font-size="13" font-family="Pretendard, sans-serif">빈칸이 없으면 보완 질문을 건너뛰고 초안을 확인한 뒤 확정할 수 있습니다.</text>
+          </svg>
+          <div class="lg" aria-hidden="true"><span><i class="ai"></i>AI가 초안·누락 탐지</span><span><i class="hold"></i>담당자 회신</span><span><i class="ok"></i>최종 확정</span></div>
+          <ol class="wf-flow-m">
+            <li><strong>회의 녹음 업로드</strong><span>파일 접수</span></li>
+            <li class="ai"><strong>1차 회의록 · 할 일 초안</strong><span>노션 스타일 정리</span></li>
+            <li class="ai"><strong>빠진 정보 탐지</strong><span>담당자 · 마감 · 전제조건</span></li>
+            <li class="hold"><strong>보완 인터뷰 질문</strong><span>짧게 답할 수 있게</span></li>
+            <li class="hold"><strong>담당자 짧은 회신</strong><span>슬랙 · 메신저</span></li>
+            <li class="ok"><strong>최종 회의록 확정</strong><span>노션</span></li>
+            <li class="ok"><strong>업무 보드 카드 · 마감 리마인드</strong><span>트렐로 등</span></li>
+          </ol>
+          <figcaption>최종 회의록은 보완 회신이 반영된 뒤에 확정합니다. 할 일은 업무 보드로 옮기고, 마감이 다가오면 다시 알립니다.</figcaption>
+        </figure>
+        <ol class="wf-steps">
+          <li><span class="n">01</span><div><h3>녹음에서 1차 초안을 만듭니다</h3><p>논의 내용과 액션아이템 후보를 회의록 형태로 정리합니다.</p></div></li>
+          <li><span class="n">02</span><div><h3>실행에 필요한 빈칸을 찾습니다</h3><p>담당자, 마감일, 전제조건이 비어 있으면 최종본으로 보지 않습니다.</p></div></li>
+          <li><span class="n">03</span><div><h3>짧은 보완 질문을 보냅니다</h3><p>긴 재회의 대신, 슬랙이나 메신저로 바로 답할 수 있는 질문만 보냅니다.</p></div></li>
+          <li><span class="n">04</span><div><h3>회의록과 할 일을 확정합니다</h3><p>노션에 최종 회의록을 남기고, 업무 보드 카드와 마감 리마인드를 만듭니다.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="case-section" aria-labelledby="scene-heading">
+        <div class="case-section-label">02 · Scenarios</div>
+        <h2 id="scene-heading">이렇게 작동합니다</h2>
+        <div class="wf-tabs" data-tabs>
+          <div class="wf-tablist" role="tablist" aria-label="회의 시나리오">
+            <button class="wf-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">주간 미팅 · 담당·마감 누락</button>
+            <button class="wf-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">기획 회의 · 전제조건 공백</button>
+            <button class="wf-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">고객사 자료 기한</button>
+          </div>
+          <div class="wf-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <h3>할 일은 나왔는데 담당자와 마감이 없는 주간 미팅</h3>
+            <p>녹음에는 “다음 주까지 정리하자”는 말만 있고, 누가 맡는지와 정확한 날짜가 없습니다.</p>
+            <div class="wf-scenario">
+              <div><h4>보완 질문</h4><p>“이 항목의 담당자는 누구인가요?” “마감일은 언제로 둘까요?”처럼 짧게 묻습니다.</p></div>
+              <div><h4>확정</h4><p>회신이 오면 최종 회의록에 반영하고, 보드 카드와 마감 리마인드를 만듭니다.</p></div>
+            </div>
+          </div>
+          <div class="wf-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            <h3>결정처럼 보이지만 전제조건이 비어 있는 기획 회의</h3>
+            <p>“이 방향으로 가자”는 합의는 있으나, 어떤 자료가 있어야 시작하는지 녹음에 없습니다.</p>
+            <div class="wf-scenario">
+              <div><h4>보완 질문</h4><p>시작 전에 필요한 자료, 확인해야 할 정책, 보류 조건을 묻습니다.</p></div>
+              <div><h4>확정</h4><p>전제조건이 회의록에 남아야 다음 회의에서 같은 논의를 반복하지 않습니다.</p></div>
+            </div>
+          </div>
+          <div class="wf-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+            <h3>고객사 자료 수령 기한이 걸린 프로젝트 미팅</h3>
+            <p>내부 할 일과 고객사에서 받아야 할 자료가 섞여 있고, 기한이 지나면 다음 작업이 멈춥니다.</p>
+            <div class="wf-scenario">
+              <div><h4>보완 질문</h4><p>자료 이름, 받을 담당, 수령 기한, 기한 내 미수령 시 대응을 확인합니다.</p></div>
+              <div><h4>확정</h4><p>내부 카드와 대외 대기 항목을 나눠 보드에 올리고, 기한 전에 리마인드합니다.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="benefit-heading">
+        <div class="case-section-label">03 · Benefits</div>
+        <h2 id="benefit-heading">이런 이점이 있습니다</h2>
+        <div class="table-scroll">
+          <table class="benchmark-table">
+            <thead>
+              <tr><th>구분</th><th>녹음을 요약만 할 때</th><th>이 워크플로우를 쓸 때</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>회의록</td><td>무슨 말을 했는지는 남지만 빈칸이 그대로입니다.</td><td>담당자·마감·전제조건이 채워진 최종본을 남깁니다.</td></tr>
+              <tr><td>할 일</td><td>회의록 안에만 있고 보드로 옮겨지지 않습니다.</td><td>확정된 액션아이템이 업무 보드 카드가 됩니다.</td></tr>
+              <tr class="highlight-row"><td>마감</td><td>다음 회의 전까지 잊히기 쉽습니다.</td><td>마감 전에 리마인드가 갑니다.</td></tr>
+              <tr><td>도구</td><td>요약 도구와 협업 도구가 따로 놉니다.</td><td>노션·트렐로·슬랙 등 쓰던 도구에 맞춥니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="wf-benefits">
+          <article><h3>실행 가능한 최종본</h3><p>단순 요약이 아니라, 누가 언제까지 무엇을 하는지가 남은 회의록을 목표로 합니다.</p></article>
+          <article><h3>협업 툴 자동 동기화</h3><p>최종 회의록과 할 일을 팀이 이미 보는 문서와 보드에 맞춥니다.</p></article>
+          <article><h3>마감 리마인드로 실행 누수 차단</h3><p>기한이 있는 항목은 보드에 올린 뒤, 마감 전에 다시 알립니다.</p></article>
+          <article><h3>기존 협업 툴에 맞춘 가벼운 구축</h3><p>회의 도구를 바꾸기보다, 녹음·문서·보드·메신저 사이를 연결합니다.</p></article>
+        </div>
+      </section>
+
+      <section class="case-section" id="faq" aria-labelledby="faq-heading">
+        <div class="case-section-label">FAQ</div>
+        <h2 id="faq-heading">이 사례에 대해 자주 묻는 질문</h2>
+        <div class="wf-faq">
+          <details open>
+            <summary>녹음만으로 최종 회의록이 바로 나오나요?</summary>
+            <p>1차 초안은 녹음에서 만듭니다. 담당자, 마감일, 전제조건이 비어 있으면 짧은 보완 질문을 보내고, 회신이 온 뒤에 최종본을 확정합니다.</p>
+          </details>
+          <details>
+            <summary>노션, 트렐로, 슬랙과 연동할 수 있나요?</summary>
+            <p>최종 회의록은 노션, 할 일은 트렐로 같은 업무 보드, 보완 질문과 리마인드는 슬랙·메신저처럼 팀이 쓰는 도구에 맞출 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>도입 범위와 기간은 어떻게 정하나요?</summary>
+            <p>주간 미팅처럼 반복되는 회의 하나부터 맞추는 것을 권합니다. 참석자 수, 보완 회신 채널, 보드 규칙에 따라 범위가 달라집니다.</p>
+          </details>
+          <details>
+            <summary>구축 문의는 어떻게 하면 되나요?</summary>
+            <p>아래 이메일로 회의 주기, 지금 쓰는 문서·보드·메신저, 회의록에서 자주 빠지는 항목을 보내 주시면 됩니다.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <section class="wf-contact" id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">회의가 끝난 뒤의 흐름을 같이 보겠습니다</h2>
+    <p>회의록이 요약에서 멈추는지, 할 일이 보드까지 가는지 알려 주시면 보완 질문과 확정 단계를 어디에 둘지부터 정리하겠습니다.</p>
+    <div class="wf-contact-row">
+      <a class="mail" href="mailto:chaejenn@gmail.com?subject=%ED%9A%8C%EC%9D%98%EB%A1%9D%20%C2%B7%20%EC%95%A1%EC%85%98%EC%95%84%EC%9D%B4%ED%85%9C%20%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0%20%EB%AC%B8%EC%9D%98">chaejenn@gmail.com</a>
+      <button class="wf-copy" type="button" data-copy-email="chaejenn@gmail.com">이메일 복사</button>
+    </div>
+    <p class="hint">메일 앱이 열리면 제목에 이 사례 이름이 들어갑니다.</p>
+  </section>
+</main>
+
+<div class="case-nav">
+  <a class="case-nav-item" href="workflow-planning.html"><span class="case-nav-dir">← 이전 사례</span><span class="case-nav-name">RFP · IA · 기능정의서</span></a>
+  <a class="case-nav-item" href="workflows.html"><span class="case-nav-dir">사례 목록 →</span><span class="case-nav-name">워크플로우 설계 사례</span></a>
+</div>
+<footer class="bar bot"><span>© 2026</span><span class="mid">사례 3 · 사내 협업</span><a href="workflows.html">← 목록</a></footer>
+<script src="assets/js/workflow.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+# iopoio.github.io — search and AI search crawlers
+User-agent: *
+Allow: /
+Disallow: /halo-light.html
+Disallow: /assets/og-image.html
+
+User-agent: Googlebot
+Allow: /
+Disallow: /halo-light.html
+Disallow: /assets/og-image.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /halo-light.html
+Disallow: /assets/og-image.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /halo-light.html
+Disallow: /assets/og-image.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /halo-light.html
+Disallow: /assets/og-image.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /halo-light.html
+Disallow: /assets/og-image.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /halo-light.html
+Disallow: /assets/og-image.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /halo-light.html
+Disallow: /assets/og-image.html
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /halo-light.html
+Disallow: /assets/og-image.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /halo-light.html
+Disallow: /assets/og-image.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /halo-light.html
+Disallow: /assets/og-image.html
+
+Sitemap: https://iopoio.github.io/sitemap.xml
