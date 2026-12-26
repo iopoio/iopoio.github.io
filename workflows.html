@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X54MWFWBCG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X54MWFWBCG');
+</script>
+<meta charset="UTF-8">
+<meta name="robots" content="index,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>업무 자동화 워크플로우 설계 사례 — 채영화</title>
+<meta name="description" content="문의 응대, 기획 산출물, 회의록처럼 반복되는 업무를 흐름으로 나눈 워크플로우 설계 사례입니다. 자동화할 일과 담당자가 확인할 일을 구분합니다.">
+<link rel="canonical" href="https://iopoio.github.io/workflows.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://iopoio.github.io/workflows.html">
+<meta property="og:title" content="업무 자동화 워크플로우 설계 사례 — 채영화">
+<meta property="og:description" content="문의 응대, 기획 산출물, 회의록처럼 반복되는 업무를 흐름으로 나눈 워크플로우 설계 사례입니다. 자동화할 일과 담당자가 확인할 일을 구분합니다.">
+<meta property="og:image" content="https://iopoio.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="업무 자동화 워크플로우 설계 사례 — 채영화">
+<meta name="twitter:description" content="문의 응대, 기획 산출물, 회의록처럼 반복되는 업무를 흐름으로 나눈 워크플로우 설계 사례입니다.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Hahmlet:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/case.css">
+<link rel="stylesheet" href="assets/css/workflow.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://iopoio.github.io/#person",
+      "name": "채영화",
+      "alternateName": "Chae Younghwa",
+      "jobTitle": "신사업·서비스 기획",
+      "url": "https://iopoio.github.io/",
+      "email": "chaejenn@gmail.com",
+      "sameAs": ["https://www.linkedin.com/in/chae00123/"]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://iopoio.github.io/workflows.html#service",
+      "name": "업무 자동화 워크플로우 설계",
+      "serviceType": "워크플로우 설계",
+      "provider": {"@id": "https://iopoio.github.io/#person"},
+      "areaServed": "KR",
+      "description": "문의 응대, 기획 산출물, 회의록처럼 반복되는 업무를 흐름으로 나누고, 자동화할 일과 담당자가 확인할 일을 구분하는 설계입니다.",
+      "url": "https://iopoio.github.io/workflows.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "포트폴리오", "item": "https://iopoio.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "워크플로우 설계 사례", "item": "https://iopoio.github.io/workflows.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI가 틀린 답을 고객에게 보내지 않게 하려면 어떻게 설계하나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "검증된 고객용 Q&A와 일치하는 문의만 자동 응대합니다. 애매하거나 새로운 문의, 예외 문의는 담당자에게 넘기고, 담당자가 승인한 답만 지식으로 쌓습니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "지금 쓰는 협업 툴과 연동할 수 있나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "웹폼, 이메일, 구글 시트, 슬랙, 노션, 트렐로처럼 팀이 이미 쓰는 도구에 맞춰 가볍게 연결하는 것을 전제로 설계합니다. 도구를 통째로 바꾸지 않습니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "도입 범위와 기간은 어떻게 정하나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "먼저 반복되는 한 가지 흐름과 예외 규칙을 확인합니다. 범위와 기간은 현재 도구, 승인 단계, 예외 처리 기준에 따라 달라지므로 문의 때 함께 정리합니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "외주나 구축 문의는 어떻게 하면 되나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "사이트에 공개된 이메일 chaejenn@gmail.com 으로 현재 업무 흐름과 쓰고 있는 도구를 보내 주시면 됩니다. 메일 제목에 문의 유형을 적어 주시면 확인이 빠릅니다."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar top"><a class="brand" href="index.html">Chae Younghwa</a><span class="mid"></span><span class="sec">워크플로우 설계 사례</span></header>
+
+<main>
+  <section class="case-hero">
+    <div>
+      <nav class="wf-crumb" aria-label="위치">
+        <a href="index.html">포트폴리오</a>
+        <span aria-hidden="true">/</span>
+        <span>워크플로우 설계 사례</span>
+      </nav>
+      <span class="wf-kicker">워크플로우 설계 사례</span>
+      <h1 class="case-title">업무 자동화<br>워크플로우 설계 사례</h1>
+      <div class="wf-answer">
+        <p>반복되는 문의 응대, 기획 초안, 회의 정리를 한 줄의 흐름으로 나눈 설계 사례입니다. 정해진 분류·기록·전달은 자동으로 처리하고, 예외 판단과 최종 승인은 담당자가 합니다.</p>
+        <p>운영·CS 팀, 기획·제안 조직, 회의가 많은 사내 협업 팀이 도입 전에 흐름과 예외 처리를 검토할 수 있도록 정리했습니다.</p>
+      </div>
+      <p class="wf-note">아래 세 페이지는 실제 고객사 수치나 절감률을 제시하지 않는 설계 사례입니다. 내부 구현 코드와 상세 설정은 공개하지 않습니다.</p>
+    </div>
+    <aside class="case-meta" aria-label="사례 안내">
+      <div class="meta-item"><div class="meta-label">구분</div><div class="meta-value">워크플로우 설계 사례</div></div>
+      <div class="meta-item"><div class="meta-label">대상</div><div class="meta-value">운영·기획·협업 의사결정자</div></div>
+      <div class="meta-item"><div class="meta-label">원칙</div><div class="meta-value highlight">자동화와 사람 확인을 분리</div></div>
+      <div class="meta-item"><div class="meta-label">문의</div><div class="meta-value">이메일로 흐름 공유</div></div>
+    </aside>
+  </section>
+
+  <div class="case-content">
+    <section class="case-section" aria-labelledby="cases-heading">
+      <div class="case-section-label">Cases</div>
+      <h2 id="cases-heading">세 가지 흐름</h2>
+      <p>각 사례는 이렇게 만들고, 실제로는 이렇게 돌아가며, 그래서 이런 이점이 있다는 순서로 읽히게 구성했습니다.</p>
+      <div class="wf-hub-list">
+        <a href="workflow-inquiry.html">
+          <span class="no">01</span>
+          <div>
+            <h2>문의 분류 · 이원화 Q&amp;A 상담 자동화</h2>
+            <p class="meta">운영 · CS</p>
+          </div>
+          <div>
+            <p>반복 문의는 검증된 고객용 Q&amp;A로 바로 응대하고, 애매하거나 새로운 문의는 담당자에게 넘깁니다. 내부 정책은 고객용 답변과 분리해 쌓습니다.</p>
+            <span class="go">사례 보기</span>
+          </div>
+        </a>
+        <a href="workflow-planning.html">
+          <span class="no">02</span>
+          <div>
+            <h2>RFP·아이디어 → IA · 기능정의서 · 누락 화면 검수</h2>
+            <p class="meta">기획 · 제안</p>
+          </div>
+          <div>
+            <p>긴 RFP나 짧은 아이디어를 표준 IA와 기능정의서 초안으로 정리하고, 권한·관리자·빈 상태·오류 화면이 빠지지 않았는지 검수합니다.</p>
+            <span class="go">사례 보기</span>
+          </div>
+        </a>
+        <a href="workflow-meeting.html">
+          <span class="no">03</span>
+          <div>
+            <h2>회의 녹음 → 보완 인터뷰 · 최종 회의록 · 액션아이템</h2>
+            <p class="meta">사내 협업 · 운영</p>
+          </div>
+          <div>
+            <p>녹음에서 1차 회의록을 뽑은 뒤, 담당자·마감일·전제조건이 비어 있으면 짧은 보완 질문을 보내고 실행 가능한 최종본을 확정합니다.</p>
+            <span class="go">사례 보기</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="principle-heading">
+      <div class="case-section-label">Principle</div>
+      <h2 id="principle-heading">설계할 때 지키는 구분</h2>
+      <div class="wf-benefits">
+        <article>
+          <h3>정해진 일은 흐름으로</h3>
+          <p>접수, 분류, 기록, 알림, 초안 작성처럼 규칙이 분명한 일은 워크플로우가 처리합니다.</p>
+        </article>
+        <article>
+          <h3>판단이 필요한 일은 담당자가</h3>
+          <p>예외 승인, 정책 결정, 대외 답변의 최종 확인은 사람이 합니다. AI 초안은 참고용으로만 붙입니다.</p>
+        </article>
+        <article>
+          <h3>공개와 내부를 나눕니다</h3>
+          <p>고객에게 나가도 되는 답과 내부에서만 참고할 기준을 처음부터 다른 칸에 둡니다.</p>
+        </article>
+        <article>
+          <h3>쓰던 도구에 맞춥니다</h3>
+          <p>폼, 메일, 시트, 슬랙, 노션, 트렐로처럼 팀이 이미 쓰는 도구를 전제로 연결합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section" id="faq" aria-labelledby="faq-heading">
+      <div class="case-section-label">FAQ</div>
+      <h2 id="faq-heading">도입 전에 자주 묻는 질문</h2>
+      <div class="wf-faq">
+        <details open>
+          <summary>AI가 틀린 답을 고객에게 보내지 않게 하려면 어떻게 설계하나요?</summary>
+          <p>검증된 고객용 Q&amp;A와 일치하는 문의만 자동 응대합니다. 애매하거나 새로운 문의, 예외 문의는 담당자에게 넘기고, 담당자가 승인한 답만 지식으로 쌓습니다.</p>
+        </details>
+        <details>
+          <summary>지금 쓰는 협업 툴과 연동할 수 있나요?</summary>
+          <p>웹폼, 이메일, 구글 시트, 슬랙, 노션, 트렐로처럼 팀이 이미 쓰는 도구에 맞춰 가볍게 연결하는 것을 전제로 설계합니다. 도구를 통째로 바꾸지 않습니다.</p>
+        </details>
+        <details>
+          <summary>도입 범위와 기간은 어떻게 정하나요?</summary>
+          <p>먼저 반복되는 한 가지 흐름과 예외 규칙을 확인합니다. 범위와 기간은 현재 도구, 승인 단계, 예외 처리 기준에 따라 달라지므로 문의 때 함께 정리합니다.</p>
+        </details>
+        <details>
+          <summary>외주나 구축 문의는 어떻게 하면 되나요?</summary>
+          <p>아래 이메일로 현재 업무 흐름과 쓰고 있는 도구를 보내 주시면 됩니다. 메일 제목에 문의 유형을 적어 주시면 확인이 빠릅니다.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <section class="wf-contact" id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">흐름부터 같이 보겠습니다</h2>
+    <p>지금 반복되는 업무와 쓰고 있는 도구를 알려 주시면, 어디를 자동으로 두고 어디를 담당자가 확인할지부터 정리해 드리겠습니다.</p>
+    <div class="wf-contact-row">
+      <a class="mail" href="mailto:chaejenn@gmail.com?subject=%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0%20%EC%84%A4%EA%B3%84%20%EB%AC%B8%EC%9D%98">chaejenn@gmail.com</a>
+      <button class="wf-copy" type="button" data-copy-email="chaejenn@gmail.com">이메일 복사</button>
+    </div>
+    <p class="hint">메일 앱이 열리면 제목에 ‘워크플로우 설계 문의’가 들어갑니다. 회사명과 현재 도구를 함께 적어 주셔도 됩니다.</p>
+  </section>
+</main>
+
+<div class="case-nav">
+  <a class="case-nav-item" href="index.html"><span class="case-nav-dir">← 포트폴리오</span><span class="case-nav-name">전체 작업물 보기</span></a>
+  <a class="case-nav-item" href="workflow-inquiry.html"><span class="case-nav-dir">첫 사례 →</span><span class="case-nav-name">문의 분류 · 이원화 Q&amp;A</span></a>
+</div>
+<footer class="bar bot"><span>© 2026</span><span class="mid">워크플로우 설계 사례</span><a href="index.html">← 목록</a></footer>
+<script src="assets/js/workflow.js" defer></script>
+</body>
+</html>

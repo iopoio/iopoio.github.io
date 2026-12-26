@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X54MWFWBCG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X54MWFWBCG');
+</script>
+<meta charset="UTF-8">
+<meta name="robots" content="index,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>문의 분류 · 이원화 Q&amp;A 상담 자동화 워크플로우 — 채영화</title>
+<meta name="description" content="고객 문의를 분류한 뒤 검증된 고객용 Q&amp;A로 답할 수 있으면 자동 응대하고, 애매하거나 새로운 문의는 담당자에게 넘기는 운영·CS 워크플로우 설계 사례입니다.">
+<link rel="canonical" href="https://iopoio.github.io/workflow-inquiry.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://iopoio.github.io/workflow-inquiry.html">
+<meta property="og:title" content="문의 분류 · 이원화 Q&amp;A 상담 자동화 워크플로우 — 채영화">
+<meta property="og:description" content="고객 문의를 분류한 뒤 검증된 고객용 Q&amp;A로 답할 수 있으면 자동 응대하고, 애매하거나 새로운 문의는 담당자에게 넘기는 운영·CS 워크플로우 설계 사례입니다.">
+<meta property="og:image" content="https://iopoio.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Hahmlet:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/case.css">
+<link rel="stylesheet" href="assets/css/workflow.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://iopoio.github.io/#person",
+      "name": "채영화",
+      "jobTitle": "신사업·서비스 기획",
+      "url": "https://iopoio.github.io/",
+      "email": "chaejenn@gmail.com"
+    },
+    {
+      "@type": "Service",
+      "name": "문의 분류 · 이원화 Q&A 상담 자동화 워크플로우 설계",
+      "provider": {"@id": "https://iopoio.github.io/#person"},
+      "description": "고객 문의를 분류하고, 검증된 고객용 Q&A로 자동 응대할지 담당자에게 넘길지 나눈 뒤, 승인된 답변만 고객용과 내부용으로 분리해 쌓는 설계입니다.",
+      "url": "https://iopoio.github.io/workflow-inquiry.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "포트폴리오", "item": "https://iopoio.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "워크플로우 설계 사례", "item": "https://iopoio.github.io/workflows.html"},
+        {"@type": "ListItem", "position": 3, "name": "문의 분류 · 이원화 Q&A", "item": "https://iopoio.github.io/workflow-inquiry.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI가 틀린 답을 고객에게 보내지 않게 하려면 어떻게 하나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "고객용 Q&A에 이미 검증된 답이 있고, 문의가 그 범위에 분명히 들어올 때만 자동 응대합니다. 확신이 없으면 담당자에게 넘깁니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "내부 정책이 고객 답변에 섞이지 않게 할 수 있나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "고객용 Q&A와 내부용 Q&A를 처음부터 분리합니다. 내부용은 담당자 참고용이며 자동 응대에 쓰이지 않습니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "기존 문의 채널과 연동할 수 있나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "웹폼, 이메일, 채널톡으로 들어온 문의를 받고, 기록은 구글 시트, 담당자 전달은 슬랙처럼 팀이 쓰는 도구에 맞출 수 있습니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "구축 문의는 어떻게 하면 되나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "chaejenn@gmail.com 으로 현재 문의 채널, 자주 오는 질문, 담당자 승인 방식을 보내 주시면 됩니다."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar top"><a class="brand" href="index.html">Chae Younghwa</a><span class="mid"></span><span class="sec">사례 1 · 운영·CS</span></header>
+
+<main>
+  <article>
+    <section class="case-hero">
+      <div>
+        <nav class="wf-crumb" aria-label="위치">
+          <a href="index.html">포트폴리오</a>
+          <span aria-hidden="true">/</span>
+          <a href="workflows.html">워크플로우 설계 사례</a>
+          <span aria-hidden="true">/</span>
+          <span>사례 1</span>
+        </nav>
+        <span class="wf-kicker">워크플로우 설계 사례 · 운영·CS</span>
+        <h1 class="case-title">문의 분류 · 이원화<br>Q&amp;A 상담 자동화</h1>
+        <div class="wf-answer">
+          <p>고객 문의를 웹폼·이메일·채널톡에서 받아 분류한 뒤, 검증된 고객용 Q&amp;A로 답할 수 있으면 바로 응대하고, 애매하거나 새로운 문의는 담당자에게 넘기는 흐름입니다.</p>
+          <p>담당자가 답한 내용은 고객용 Q&amp;A, 내부용 Q&amp;A, 저장하지 않음 가운데 하나로 제안되고, 승인된 항목만 쌓입니다. 반복 문의가 많은 CS·운영 팀이 자동 응대와 예외 처리를 나누고 싶을 때 참고할 수 있습니다.</p>
+        </div>
+        <p class="wf-note">설계 사례입니다. 특정 고객사의 자동 응대율이나 처리 시간 수치는 포함하지 않았습니다.</p>
+      </div>
+      <aside class="case-meta" aria-label="사례 정보">
+        <div class="meta-item"><div class="meta-label">영역</div><div class="meta-value">운영 · CS</div></div>
+        <div class="meta-item"><div class="meta-label">입력</div><div class="meta-value">웹폼 · 이메일 · 채널톡</div></div>
+        <div class="meta-item"><div class="meta-label">자동 응대</div><div class="meta-value highlight">검증된 고객용 Q&amp;A만</div></div>
+        <div class="meta-item"><div class="meta-label">예외</div><div class="meta-value">담당자 확인 후 축적</div></div>
+      </aside>
+    </section>
+
+    <div class="case-content">
+      <section class="case-section" aria-labelledby="flow-heading">
+        <div class="case-section-label">01 · Flow</div>
+        <h2 id="flow-heading">이렇게 만듭니다</h2>
+        <p>문의가 들어오면 먼저 분류하고, 고객용 Q&amp;A에서 답을 찾습니다. 답이 분명하면 자동으로 보내고, 그렇지 않으면 내부용 Q&amp;A를 참고한 초안과 함께 담당자에게 전달합니다.</p>
+        <figure class="wf-diagram">
+          <svg viewBox="0 0 960 430" role="img" aria-labelledby="inq-svg-title inq-svg-desc">
+            <title id="inq-svg-title">문의 분류와 이원화 Q&amp;A 흐름</title>
+            <desc id="inq-svg-desc">문의 접수 후 AI가 분류하고, 확실하면 고객용 Q&amp;A로 자동 응대하며, 애매하면 담당자에게 전달한 뒤 승인된 답만 고객용 또는 내부용으로 쌓습니다.</desc>
+            <rect x="16" y="24" width="150" height="64" rx="4" fill="#2B2825" stroke="#B9B1A6"/>
+            <text x="91" y="52" text-anchor="middle" fill="#F3EEE7" font-size="14" font-family="Pretendard, sans-serif">문의 접수</text>
+            <text x="91" y="72" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">폼 · 메일 · 채널톡</text>
+            <path d="M166 56 H206" stroke="#B9B1A6" fill="none"/>
+            <polygon points="206,52 214,56 206,60" fill="#B9B1A6"/>
+            <rect x="214" y="24" width="168" height="64" rx="4" fill="#2B2825" stroke="#C9B8E8"/>
+            <text x="298" y="52" text-anchor="middle" fill="#F3EEE7" font-size="14" font-family="Pretendard, sans-serif">AI 분류 · Q&amp;A 조회</text>
+            <text x="298" y="72" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">고객용 지식 기준</text>
+            <path d="M382 56 H422" stroke="#B9B1A6" fill="none"/>
+            <polygon points="422,52 430,56 422,60" fill="#B9B1A6"/>
+            <rect x="430" y="24" width="168" height="64" rx="4" fill="#2B2825" stroke="#B9B1A6"/>
+            <text x="514" y="52" text-anchor="middle" fill="#F3EEE7" font-size="14" font-family="Pretendard, sans-serif">자동 응대 여부</text>
+            <text x="514" y="72" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">확실함 / 애매함</text>
+            <path d="M598 56 H638" stroke="#8FC7A6" fill="none"/>
+            <polygon points="638,52 646,56 638,60" fill="#8FC7A6"/>
+            <rect x="646" y="24" width="298" height="64" rx="4" fill="#2B2825" stroke="#8FC7A6"/>
+            <text x="795" y="52" text-anchor="middle" fill="#8FC7A6" font-size="14" font-family="Pretendard, sans-serif">확실함 → 즉시 자동 응대</text>
+            <text x="795" y="72" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">검증된 고객용 Q&amp;A만 사용</text>
+            <path d="M514 88 V128" stroke="#E7B07E" fill="none"/>
+            <polygon points="510,128 514,136 518,128" fill="#E7B07E"/>
+            <rect x="214" y="136" width="300" height="64" rx="4" fill="#2B2825" stroke="#E7B07E"/>
+            <text x="364" y="164" text-anchor="middle" fill="#E7B07E" font-size="14" font-family="Pretendard, sans-serif">애매 · 신규 · 예외 → 담당자</text>
+            <text x="364" y="184" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">분류 태그 + 내부용 참고 초안</text>
+            <path d="M514 168 H638" stroke="#B9B1A6" fill="none"/>
+            <polygon points="638,164 646,168 638,172" fill="#B9B1A6"/>
+            <rect x="646" y="136" width="298" height="64" rx="4" fill="#2B2825" stroke="#B9B1A6"/>
+            <text x="795" y="164" text-anchor="middle" fill="#F3EEE7" font-size="14" font-family="Pretendard, sans-serif">담당자 답변</text>
+            <text x="795" y="184" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">최종 판단은 사람이 합니다</text>
+            <path d="M795 200 V240" stroke="#B9B1A6" fill="none"/>
+            <polygon points="791,240 795,248 799,240" fill="#B9B1A6"/>
+            <rect x="214" y="248" width="730" height="64" rx="4" fill="#2B2825" stroke="#C9B8E8"/>
+            <text x="579" y="276" text-anchor="middle" fill="#F3EEE7" font-size="14" font-family="Pretendard, sans-serif">AI가 저장 방식을 세 갈래로 제안</text>
+            <text x="579" y="296" text-anchor="middle" fill="#B9B1A6" font-size="12" font-family="Pretendard, sans-serif">고객용 Q&amp;A(공개) · 내부용 Q&amp;A(비공개) · 저장 안 함(일회성)</text>
+            <path d="M360 312 V348" stroke="#8FC7A6" fill="none"/>
+            <path d="M579 312 V348" stroke="#E7B07E" fill="none"/>
+            <path d="M798 312 V348" stroke="#B9B1A6" fill="none"/>
+            <rect x="214" y="348" width="220" height="58" rx="4" fill="#2B2825" stroke="#8FC7A6"/>
+            <text x="324" y="382" text-anchor="middle" fill="#8FC7A6" font-size="13" font-family="Pretendard, sans-serif">고객용 · 자동 응대에 사용</text>
+            <rect x="454" y="348" width="230" height="58" rx="4" fill="#2B2825" stroke="#E7B07E"/>
+            <text x="569" y="382" text-anchor="middle" fill="#E7B07E" font-size="13" font-family="Pretendard, sans-serif">내부용 · 담당자만 참고</text>
+            <rect x="704" y="348" width="240" height="58" rx="4" fill="#2B2825" stroke="#B9B1A6"/>
+            <text x="824" y="382" text-anchor="middle" fill="#F3EEE7" font-size="13" font-family="Pretendard, sans-serif">저장 안 함 · 이번만 답변</text>
+          </svg>
+          <div class="lg" aria-hidden="true"><span><i class="ai"></i>AI가 분류·초안</span><span><i class="ok"></i>자동 응대</span><span><i class="hold"></i>담당자 확인</span></div>
+          <ol class="wf-flow-m">
+            <li><strong>문의 접수</strong><span>웹폼 · 이메일 · 채널톡</span></li>
+            <li class="ai"><strong>AI 분류 · 고객용 Q&amp;A 조회</strong><span>검증된 고객용 지식 기준</span></li>
+            <li class="ok"><strong>확실함 → 즉시 자동 응대</strong><span>고객용 Q&amp;A에 있는 답만 사용</span></li>
+            <li class="hold"><strong>애매 · 신규 · 예외 → 담당자</strong><span>분류 태그 + 내부용 참고 초안</span></li>
+            <li><strong>담당자 답변</strong><span>최종 판단은 사람이 합니다</span></li>
+            <li class="ai"><strong>저장 방식 세 갈래 제안</strong><span>고객용 · 내부용 · 저장 안 함</span></li>
+            <li class="ok"><strong>승인된 답만 분리 축적</strong><span>고객용은 자동 응대, 내부용은 담당자 참고</span></li>
+          </ol>
+          <figcaption>자동 응대는 고객용 Q&amp;A에 있는 답만 사용합니다. 내부용 Q&amp;A는 담당자 참고용이며 고객에게 나가지 않습니다.</figcaption>
+        </figure>
+        <ol class="wf-steps">
+          <li><span class="n">01</span><div><h3>문의를 한곳으로 받습니다</h3><p>웹폼, 이메일, 채널톡으로 들어온 내용을 같은 접수 단위로 맞춥니다.</p></div></li>
+          <li><span class="n">02</span><div><h3>분류하고 고객용 Q&amp;A를 찾습니다</h3><p>문의 유형을 나누고, 이미 검증된 고객용 답이 있는지 조회합니다.</p></div></li>
+          <li><span class="n">03</span><div><h3>확실하면 자동 응대, 아니면 담당자</h3><p>범위가 분명한 반복 문의만 바로 답합니다. 애매하거나 새로운 문의는 태그와 참고 초안을 붙여 담당자에게 전달합니다.</p></div></li>
+          <li><span class="n">04</span><div><h3>승인된 답만 나눠 쌓습니다</h3><p>담당자가 고른 저장 방식에 따라 고객용, 내부용, 저장 안 함으로 처리합니다.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="case-section" aria-labelledby="scene-heading">
+        <div class="case-section-label">02 · Scenarios</div>
+        <h2 id="scene-heading">이렇게 작동합니다</h2>
+        <p>같은 흐름이라도 문의 성격에 따라 자동 응대, 내부 축적, 고객용 확장으로 갈립니다. 아래 탭에서 세 가지 상황을 확인할 수 있습니다.</p>
+        <div class="wf-tabs" data-tabs>
+          <div class="wf-tablist" role="tablist" aria-label="상담 시나리오">
+            <button class="wf-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">반복 일반 문의</button>
+            <button class="wf-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">예외 · 정책 문의</button>
+            <button class="wf-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">반복될 신규 문의</button>
+          </div>
+          <div class="wf-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <h3>영수증 재발급처럼 답이 이미 있는 문의</h3>
+            <p>고객이 영수증 재발급 방법을 묻습니다. 고객용 Q&amp;A에 같은 질문이 있고, 안내 범위도 분명합니다.</p>
+            <div class="wf-scenario">
+              <div><h4>흐름</h4><p>접수 → 분류 → 고객용 Q&amp;A 일치 → 즉시 자동 응대. 담당자 개입은 없습니다.</p></div>
+              <div><h4>남는 기록</h4><p>어떤 고객용 항목으로 답했는지 기록합니다. 새로운 지식을 만들 필요는 없습니다.</p></div>
+            </div>
+          </div>
+          <div class="wf-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            <h3>8일이 지난 부분 환불처럼 정책 판단이 필요한 문의</h3>
+            <p>공개된 환불 기간을 넘긴 부분 환불 요청입니다. 고객용 안내만으로는 답할 수 없고, 내부 기준을 확인해야 합니다.</p>
+            <div class="wf-scenario">
+              <div><h4>흐름</h4><p>접수 → 예외로 분류 → 내부용 Q&amp;A 참고 초안과 함께 담당자 전달 → 담당자 답변.</p></div>
+              <div><h4>남는 기록</h4><p>담당자가 승인하면 내부용 Q&amp;A에만 쌓입니다. 고객용 자동 응대 지식으로는 올리지 않습니다.</p></div>
+            </div>
+          </div>
+          <div class="wf-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+            <h3>법인카드 정기결제처럼 앞으로 반복될 신규 문의</h3>
+            <p>처음 들어온 질문이지만, 같은 결제를 쓰는 고객이 다시 물을 가능성이 있습니다.</p>
+            <div class="wf-scenario">
+              <div><h4>흐름</h4><p>접수 → 신규로 분류 → 담당자 답변 → 고객용 Q&amp;A로 올리자는 제안 → 담당자 승인.</p></div>
+              <div><h4>남는 기록</h4><p>승인된 뒤에야 고객용 Q&amp;A가 늘어나고, 이후 같은 문의는 자동 응대 후보가 됩니다.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="benefit-heading">
+        <div class="case-section-label">03 · Benefits</div>
+        <h2 id="benefit-heading">이런 이점이 있습니다</h2>
+        <div class="table-scroll">
+          <table class="benchmark-table">
+            <thead>
+              <tr><th>구분</th><th>담당자가 모든 문의를 처음부터 볼 때</th><th>이 워크플로우를 쓸 때</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>반복 문의</td><td>같은 안내를 매번 다시 작성합니다.</td><td>검증된 고객용 Q&amp;A로 바로 응대합니다.</td></tr>
+              <tr><td>예외 · 정책</td><td>담당자가 맥락을 처음부터 파악합니다.</td><td>분류 태그와 내부용 참고 초안이 함께 갑니다.</td></tr>
+              <tr class="highlight-row"><td>지식 축적</td><td>답이 개인 메일함에 남기 쉽습니다.</td><td>승인된 답만 고객용과 내부용으로 나뉩니다.</td></tr>
+              <tr><td>내부 기준</td><td>실수로 고객 안내에 섞일 수 있습니다.</td><td>내부용은 자동 응대에 쓰이지 않습니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="wf-benefits">
+          <article><h3>오답(환각) 방지</h3><p>고객용 Q&amp;A에 없는 내용은 자동으로 만들어 보내지 않습니다. 확신이 없으면 사람에게 넘깁니다.</p></article>
+          <article><h3>내부 정책 유출 차단</h3><p>내부용 Q&amp;A는 담당자 참고용입니다. 고객 채널의 자동 응대 재료로 쓰지 않습니다.</p></article>
+          <article><h3>쓸수록 자동 응대 범위가 늘어남</h3><p>반복될 신규 문의는 담당자 승인 후 고객용 Q&amp;A에 더해집니다.</p></article>
+          <article><h3>기존 도구에 가볍게 연동</h3><p>폼, 이메일, 구글 시트, 슬랙처럼 이미 쓰는 접수·기록·알림 도구에 맞춥니다.</p></article>
+        </div>
+      </section>
+
+      <section class="case-section" id="faq" aria-labelledby="faq-heading">
+        <div class="case-section-label">FAQ</div>
+        <h2 id="faq-heading">이 사례에 대해 자주 묻는 질문</h2>
+        <div class="wf-faq">
+          <details open>
+            <summary>AI가 틀린 답을 고객에게 보내지 않게 하려면 어떻게 하나요?</summary>
+            <p>고객용 Q&amp;A에 이미 검증된 답이 있고, 문의가 그 범위에 분명히 들어올 때만 자동 응대합니다. 확신이 없으면 담당자에게 넘깁니다.</p>
+          </details>
+          <details>
+            <summary>내부 정책이 고객 답변에 섞이지 않게 할 수 있나요?</summary>
+            <p>고객용 Q&amp;A와 내부용 Q&amp;A를 처음부터 분리합니다. 내부용은 담당자 참고용이며 자동 응대에 쓰이지 않습니다.</p>
+          </details>
+          <details>
+            <summary>기존 문의 채널과 연동할 수 있나요?</summary>
+            <p>웹폼, 이메일, 채널톡으로 들어온 문의를 받고, 기록은 구글 시트, 담당자 전달은 슬랙처럼 팀이 쓰는 도구에 맞출 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>도입 범위와 기간은 어떻게 정하나요?</summary>
+            <p>자주 오는 문의 목록과 예외 기준이 먼저 필요합니다. 범위와 기간은 채널 수와 승인 방식에 따라 달라지므로 문의 때 함께 정리합니다.</p>
+          </details>
+          <details>
+            <summary>구축 문의는 어떻게 하면 되나요?</summary>
+            <p>아래 이메일로 현재 문의 채널, 자주 오는 질문, 담당자 승인 방식을 보내 주시면 됩니다.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <section class="wf-contact" id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">문의 흐름을 같이 나눠 볼까요</h2>
+    <p>지금 받는 문의 채널과, 바로 답해도 되는 질문·담당자가 봐야 하는 질문을 알려 주시면 자동 응대와 예외 전달의 경계를 같이 정리하겠습니다.</p>
+    <div class="wf-contact-row">
+      <a class="mail" href="mailto:chaejenn@gmail.com?subject=%EB%AC%B8%EC%9D%98%20%EB%B6%84%EB%A5%98%20%C2%B7%20%EC%9D%B4%EC%9B%90%ED%99%94%20Q%26A%20%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0%20%EB%AC%B8%EC%9D%98">chaejenn@gmail.com</a>
+      <button class="wf-copy" type="button" data-copy-email="chaejenn@gmail.com">이메일 복사</button>
+    </div>
+    <p class="hint">메일 앱이 열리면 제목에 이 사례 이름이 들어갑니다.</p>
+  </section>
+</main>
+
+<div class="case-nav">
+  <a class="case-nav-item" href="workflows.html"><span class="case-nav-dir">← 사례 목록</span><span class="case-nav-name">워크플로우 설계 사례</span></a>
+  <a class="case-nav-item" href="workflow-planning.html"><span class="case-nav-dir">다음 사례 →</span><span class="case-nav-name">RFP · IA · 기능정의서</span></a>
+</div>
+<footer class="bar bot"><span>© 2026</span><span class="mid">사례 1 · 운영·CS</span><a href="workflows.html">← 목록</a></footer>
+<script src="assets/js/workflow.js" defer></script>
+</body>
+</html>
